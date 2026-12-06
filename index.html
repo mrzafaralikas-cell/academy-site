@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ER ZAFAR ALI ACADEMY — Nursery se 12th</title>
+  <meta name="description" content="ER ZAFAR ALI ACADEMY: Nursery se Class 12 tak nishulk shiksha, online admission aur roll number status.">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #162b4d; }
+    h2 { margin: 0 0 10px; font-size: 17px; }
+    .btn { display: inline-block; background: #047857; color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; }
+    input { width: 100%; box-sizing: border-box; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-bottom: 10px; }
+    #out { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>ER ZAFAR ALI ACADEMY</h1>
+      <p>Nursery se Class 12 tak nishulk shiksha seva.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec" target="_blank" rel="noopener">Online Admission Form</a>
+    </div>
+
+    <div class="card">
+      <h2>Roll Number Status Check</h2>
+      <input id="roll" type="text" placeholder="Apna Roll Number daalein">
+      <button class="btn" type="button" onclick="checkStatus()">Status Dekhein</button>
+      <div id="out"></div>
+    </div>
+
+    <div class="card">
+      <strong>Sampark:</strong> <a href="tel:+916206736230">6206736230</a>
+    </div>
+  </div>
+
+  <script>
+    const API = 'https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec';
+    async function checkStatus() {
+      const roll = document.getElementById('roll').value.trim();
+      const out = document.getElementById('out');
+      if (!roll) { out.textContent = 'Roll number daalein.'; return; }
+      out.textContent = 'Check ho raha hai...';
+      try {
+        const res = await fetch(API + '?roll=' + encodeURIComponent(roll));
+        const d = await res.json();
+        if (!d.found) { out.textContent = d.message || 'Record nahi mila.'; return; }
+        out.innerHTML =
+          '<b>Naam:</b> ' + d.name + '<br>' +
+          '<b>Class:</b> ' + d.studentClass + ' (' + d.batch + ')<br>' +
+          '<b>Status:</b> ' + d.status +
+          (d.bookLink ? '<br><a href="' + d.bookLink + '" target="_blank" rel="noopener">Books kholein</a>' : '');
+      } catch (e) {
+        out.textContent = 'Abhi status load nahi hua. Thodi der baad try karein.';
+      }
+    }
+  </script>
+</body>
+</html>
