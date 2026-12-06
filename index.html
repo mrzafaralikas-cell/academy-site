@@ -4,40 +4,177 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ER ZAFAR ALI ACADEMY — Nursery se 12th</title>
-  <meta name="description" content="ER ZAFAR ALI ACADEMY: Nursery se Class 12 tak nishulk shiksha, online admission aur roll number status.">
+  <meta name="description" content="ER ZAFAR ALI ACADEMY: Nursery se Class 12 tak nishulk shiksha, online admission, roll number status aur WhatsApp help.">
+  <link rel="icon" type="image/png" href="file_00000000939c820bae8ca867c7add7c4.png">
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
-    .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
-    h1 { margin: 0 0 6px; font-size: 22px; color: #162b4d; }
-    h2 { margin: 0 0 10px; font-size: 17px; }
-    .btn { display: inline-block; background: #047857; color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; }
-    input { width: 100%; box-sizing: border-box; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; margin-bottom: 10px; }
-    #out { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 76px; }
+    .hero { background: linear-gradient(135deg, #162b4d, #0f4c5c); color: #fff; padding: 24px 16px 22px; }
+    .brand-container { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .logo { width: 75px; height: 75px; border-radius: 50%; object-fit: cover; background: #fff; border: 2.5px solid rgba(255,255,255,.8); flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .brand-text { flex-grow: 1; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
+    .badge { display: inline-block; background: rgba(255,255,255,.16); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    h1 { margin: 6px 0 2px; font-size: 22px; line-height: 1.2; font-weight: 800; }
+    .sub { margin: 0 0 14px; font-size: 14px; opacity: .92; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #047857; color: #fff; padding: 11px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; border: 0; cursor: pointer; }
+    .btn-wa { background: #16a34a; }
+    .btn-dark { background: #1e293b; }
+    .notice { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 14px 0; font-size: 14px; font-weight: 600; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin: 14px 0; }
+    h2 { margin: 0 0 10px; font-size: 17px; color: #162b4d; }
+    input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+    .tile { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+    .tile b { display: block; font-size: 14px; margin-bottom: 4px; color: #0f172a; }
+    .tile span { font-size: 13px; color: #475569; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    details { border-top: 1px solid #e2e8f0; padding: 10px 0; }
+    details:first-of-type { border-top: 0; padding-top: 2px; }
+    summary { font-weight: 700; font-size: 14px; cursor: pointer; }
+    details p { margin: 6px 0 0; font-size: 13px; color: #475569; line-height: 1.5; }
+    #out { margin-top: 12px; font-size: 14px; line-height: 1.6; }
+    .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: #16a34a; color: #fff; padding: 12px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.22); }
   </style>
 </head>
 <body>
+  <div class="hero">
+    <div class="wrap">
+      <div class="brand-container">
+        <img src="file_00000000939c820bae8ca867c7add7c4.png" alt="ER ZAFAR ALI ACADEMY Logo" class="logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="badge">Nishulk Shiksha Seva • Nursery se 12th</span>
+          <h1>ER ZAFAR ALI ACADEMY</h1>
+        </div>
+      </div>
+
+      <p class="sub">Online admission, roll number status aur seedha WhatsApp support ek hi jagah.</p>
+      <div class="row">
+        <a class="btn" href="https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec" target="_blank" rel="noopener">Online Admission Form</a>
+        <a class="btn btn-wa" href="https://wa.me/916206736230?text=Namaste%20ER%20ZAFAR%20ALI%20ACADEMY%2C%20mujhe%20admission%20ki%20jankari%20chahiye." target="_blank" rel="noopener">WhatsApp Help</a>
+        <a class="btn btn-dark" href="tel:+916206736230">Call: 6206736230</a>
+      </div>
+    </div>
+  </div>
+
   <div class="wrap">
-    <div class="card">
-      <h1>ER ZAFAR ALI ACADEMY</h1>
-      <p>Nursery se Class 12 tak nishulk shiksha seva.</p>
-      <a class="btn" href="https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec" target="_blank" rel="noopener">Online Admission Form</a>
+    <div class="notice">
+      Suchna: Admission bilkul nishulk hai. Form bharne ke baad apna Roll Number sambhal kar rakhein.
     </div>
 
     <div class="card">
       <h2>Roll Number Status Check</h2>
       <input id="roll" type="text" placeholder="Apna Roll Number daalein">
-      <button class="btn" type="button" onclick="checkStatus()">Status Dekhein</button>
+      <div class="row">
+        <button class="btn" type="button" onclick="checkStatus()">Status Dekhein</button>
+        <button class="btn btn-wa" type="button" onclick="sendRollWhatsApp()">WhatsApp par Status Puchhein</button>
+      </div>
       <div id="out"></div>
     </div>
 
     <div class="card">
-      <strong>Sampark:</strong> <a href="tel:+916206736230">6206736230</a>
+      <h2>WhatsApp par Apna Sawal Bhejein</h2>
+      <input id="sname" type="text" placeholder="Student ka naam">
+      <select id="sclass">
+        <option value="">Class chunein</option>
+        <option>Nursery</option>
+        <option>LKG</option>
+        <option>UKG</option>
+        <option>Class 1 - 5</option>
+        <option>Class 6 - 8</option>
+        <option>Class 9 - 10</option>
+        <option>Class 11 - 12</option>
+      </select>
+      <select id="stopic">
+        <option value="Naya Admission">Naya Admission</option>
+        <option value="ID Card / Admission Slip">ID Card / Admission Slip</option>
+        <option value="Batch aur Timing">Batch aur Timing</option>
+        <option value="Books aur Notes">Books aur Notes</option>
+      </select>
+      <button class="btn btn-wa" type="button" onclick="sendInquiry()">WhatsApp par Bhejein</button>
+    </div>
+
+    <div class="card">
+      <h2>Classes</h2>
+      <div class="chips">
+        <span class="chip">Nursery – UKG</span>
+        <span class="chip">Class 1 – 5</span>
+        <span class="chip">Class 6 – 8</span>
+        <span class="chip">Class 9 – 10</span>
+        <span class="chip">Class 11 – 12</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Suvidhayein</h2>
+      <div class="grid">
+        <div class="tile"><b>Online Form</b><span>Mobile se turant admission apply karein.</span></div>
+        <div class="tile"><b>WhatsApp Verification</b><span>Phone verification aur update seedha WhatsApp par.</span></div>
+        <div class="tile"><b>Admission Slip</b><span>Submit ke baad turant print ya save.</span></div>
+        <div class="tile"><b>Digital ID Card</b><span>Personalized ID card email par.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Aksar Puchhe Jane Wale Sawal</h2>
+      <details>
+        <summary>Admission ke liye kaunse kagaz chahiye?</summary>
+        <p>Student ka naam, janm tithi, class, parent ka naam aur chalu WhatsApp number taiyar rakhein.</p>
+      </details>
+      <details>
+        <summary>Admission slip ya ID card nahi mila to kya karein?</summary>
+        <p>Upar Roll Number daal kar "WhatsApp par Status Puchhein" dabayein.</p>
+      </details>
+      <details>
+        <summary>Fees kitni lagti hai?</summary>
+        <p>ER ZAFAR ALI ACADEMY mein Nursery se 12th tak nishulk shiksha seva di jaati hai.</p>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button class="btn btn-dark" type="button" onclick="shareSite()">Website Share Karein</button>
+        <a class="btn btn-wa" href="https://wa.me/916206736230" target="_blank" rel="noopener">WhatsApp: 6206736230</a>
+      </div>
     </div>
   </div>
 
+  <a class="wa-float" href="https://wa.me/916206736230?text=Namaste%20ER%20ZAFAR%20ALI%20ACADEMY" target="_blank" rel="noopener">WhatsApp</a>
+
   <script>
     const API = 'https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec';
+    const WA = '916206736230';
+
+    function openWA(msg) {
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    }
+
+    function sendRollWhatsApp() {
+      const roll = document.getElementById('roll').value.trim();
+      const msg = roll
+        ? 'Namaste ER ZAFAR ALI ACADEMY, mera Roll Number ' + roll + ' hai. Admission status bataiye.'
+        : 'Namaste ER ZAFAR ALI ACADEMY, mujhe apna admission status pata karna hai.';
+      openWA(msg);
+    }
+
+    function sendInquiry() {
+      const name = document.getElementById('sname').value.trim() || 'Student';
+      const cls = document.getElementById('sclass').value || 'Batana hai';
+      const topic = document.getElementById('stopic').value;
+      openWA('Namaste ER ZAFAR ALI ACADEMY\nNaam: ' + name + '\nClass: ' + cls + '\nVishay: ' + topic);
+    }
+
+    function shareSite() {
+      const url = location.href;
+      if (navigator.share) {
+        navigator.share({ title: 'ER ZAFAR ALI ACADEMY', text: 'Online admission aur status check:', url }).catch(function () {});
+        return;
+      }
+      openWA('ER ZAFAR ALI ACADEMY — Online Admission & Status: ' + url);
+    }
+
     async function checkStatus() {
       const roll = document.getElementById('roll').value.trim();
       const out = document.getElementById('out');
@@ -53,7 +190,7 @@
           '<b>Status:</b> ' + d.status +
           (d.bookLink ? '<br><a href="' + d.bookLink + '" target="_blank" rel="noopener">Books kholein</a>' : '');
       } catch (e) {
-        out.textContent = 'Abhi status load nahi hua. Thodi der baad try karein.';
+        out.textContent = 'Abhi status load nahi hua. Niche WhatsApp button se poochh sakte hain.';
       }
     }
   </script>
