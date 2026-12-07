@@ -11,6 +11,7 @@
       --ink: #14213d;
       --muted: #5c677d;
       --brand: #0b5ed7;
+      --gold: #f4b400;
       --ok: #198754;
       --bad: #dc3545;
       --line: #dce3ec;
@@ -23,12 +24,32 @@
       color: var(--ink);
     }
     header {
-      background: var(--ink);
+      background: #061b49;
       color: #fff;
-      padding: 16px;
+      padding: 0;
+      border-bottom: 3px solid var(--gold);
     }
-    header h1 { margin: 0; font-size: 20px; }
-    header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px 12px;
+      justify-content: center;
+    }
+    .contact-bar a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
     .wrap { max-width: 760px; margin: 0 auto; padding: 14px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
     .tabs button {
@@ -99,13 +120,23 @@
       font-weight: 600;
       background: #e9eef5;
     }
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 8px 14px 24px;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap" style="padding:0">
-      <h1 id="academyTitle">ER ZAFAR ALI ACADEMY</h1>
-      <p id="academySub">Nursery to Class 12 · Bihar · Free Education</p>
+      <img class="banner" src="file_00000000d6048208b117096362582b32.png" alt="Er Zafar Ali Academy — Session 2026-27, Nursery to 12th, Free Education" />
+      <div class="contact-bar">
+        <a id="helplineLink" href="tel:+916206736230">Helpline: 6206736230</a>
+        <a id="emailLink" href="mailto:mr.zafarali.kas@gmail.com">Email: mr.zafarali.kas@gmail.com</a>
+      </div>
     </div>
   </header>
 
@@ -131,12 +162,12 @@
         </div>
         <div class="row">
           <div>
-            <label for="motherName">Mother Name</label>
-            <input id="motherName" />
+            <label for="motherName">Mother Name *</label>
+            <input id="motherName" required />
           </div>
           <div>
-            <label for="dob">Date of Birth</label>
-            <input id="dob" type="date" />
+            <label for="dob">Date of Birth *</label>
+            <input id="dob" type="date" required />
           </div>
         </div>
         <div class="row">
@@ -218,6 +249,11 @@
     </section>
   </main>
 
+  <footer>
+    Helpline: <a href="tel:+916206736230">6206736230</a> ·
+    <a href="mailto:mr.zafarali.kas@gmail.com">mr.zafarali.kas@gmail.com</a>
+  </footer>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
 
@@ -230,21 +266,32 @@
     ];
 
     const FALLBACK_CLASSES = [
-      'Nursery','LKG','UKG','Class 1','Class 2','Class 3','Class 4','Class 5',
-      'Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12'
+      'Nursery','LKG','UKG','1st','2nd','3rd','4th','5th',
+      '6th','7th','8th','9th','10th','11th','12th'
     ];
 
     let token = sessionStorage.getItem('eza_token') || '';
 
-    function fillSelect(id, list, defaultVal) {
+    function formatClassLabel(name) {
+      const m = String(name || '').trim().match(/^(?:Class\s*)?(\d{1,2})(?:st|nd|rd|th)?$/i);
+      if (!m) return String(name || '');
+      const n = Number(m[1]);
+      if (n === 1) return '1st';
+      if (n === 2) return '2nd';
+      if (n === 3) return '3rd';
+      return n + 'th';
+    }
+
+    function fillSelect(id, list, defaultVal, labelFn) {
       const el = document.getElementById(id);
-      el.innerHTML = list.map((v) =>
-        `<option value="${v}"${v === defaultVal ? ' selected' : ''}>${v}</option>`
-      ).join('');
+      el.innerHTML = list.map((v) => {
+        const label = labelFn ? labelFn(v) : v;
+        return `<option value="${v}"${v === defaultVal ? ' selected' : ''}>${label}</option>`;
+      }).join('');
     }
 
     fillSelect('district', BIHAR_DISTRICTS, 'Kishanganj');
-    fillSelect('className', FALLBACK_CLASSES, 'Nursery');
+    fillSelect('className', FALLBACK_CLASSES, 'Nursery', formatClassLabel);
 
     function showMsg(el, text, type) {
       el.textContent = text;
@@ -279,15 +326,16 @@
       try {
         const data = await apiGet({ action: 'meta' });
         if (!data.ok) return;
-        if (data.settings && data.settings.ACADEMY_NAME) {
-          document.getElementById('academyTitle').textContent = data.settings.ACADEMY_NAME;
+        const titleEl = document.getElementById('academyTitle');
+        const subEl = document.getElementById('academySub');
+        if (titleEl && data.settings && data.settings.ACADEMY_NAME) {
+          titleEl.textContent = data.settings.ACADEMY_NAME;
         }
-        if (data.settings && data.settings.SESSION) {
-          document.getElementById('academySub').textContent =
-            `Session ${data.settings.SESSION} · Nursery to Class 12 · Free Education`;
+        if (subEl && data.settings && data.settings.SESSION) {
+          subEl.textContent = `Session ${data.settings.SESSION} · Nursery to 12th · Free Education`;
         }
         if (Array.isArray(data.classes) && data.classes.length) {
-          fillSelect('className', data.classes.map((c) => c.name), data.classes[0].name);
+          fillSelect('className', data.classes.map((c) => c.name), data.classes[0].name, formatClassLabel);
         }
       } catch (_) {}
     }
@@ -328,10 +376,10 @@
         const d = await apiGet({ action: 'status', ref });
         if (!d.ok) return showMsg(out, d.error || 'Record nahi mila.', 'err');
         if (d.type === 'STUDENT') {
-          showMsg(out, `${d.studentName} · ${d.className} (${d.section}) · Roll No: ${d.rollNo} · Status: ${d.status}`, 'ok');
+          showMsg(out, `${d.studentName} · ${formatClassLabel(d.className)} (${d.section}) · Roll No: ${d.rollNo} · Status: ${d.status}`, 'ok');
         } else {
           const extra = d.rollNo ? ` · Roll No: ${d.rollNo}` : '';
-          showMsg(out, `${d.studentName} · ${d.className} · ${d.applicationNo} · Status: ${d.status}${extra}`, 'ok');
+          showMsg(out, `${d.studentName} · ${formatClassLabel(d.className)} · ${d.applicationNo} · Status: ${d.status}${extra}`, 'ok');
         }
       } catch (err) {
         showMsg(out, err.message, 'err');
@@ -406,7 +454,7 @@
       out.innerHTML = d.admissions.map((a) => `
         <div class="item">
           <strong>${a.studentName}</strong> (${a.applicationNo}) <span class="pill">${a.status}</span>
-          <div class="meta">Father: ${a.fatherName} · ${a.className} · ${a.medium} · ${a.mobile} · ${a.district}</div>
+          <div class="meta">Father: ${a.fatherName} · ${formatClassLabel(a.className)} · ${a.medium} · ${a.mobile} · ${a.district}</div>
           ${a.rollNo ? `<div class="meta">Roll No: <strong>${a.rollNo}</strong></div>` : ''}
           ${a.status === 'Pending' ? `
             <div style="margin-top:8px;display:flex;gap:8px">
@@ -439,7 +487,7 @@
       out.innerHTML = d.students.map((s) => `
         <div class="item">
           <strong>${s.studentName}</strong> · ${s.rollNo} <span class="pill">${s.status}</span>
-          <div class="meta">Father: ${s.fatherName} · ${s.className} (${s.section}) · ${s.mobile} · ${s.district}</div>
+          <div class="meta">Father: ${s.fatherName} · ${formatClassLabel(s.className)} (${s.section}) · ${s.mobile} · ${s.district}</div>
         </div>
       `).join('');
     }
