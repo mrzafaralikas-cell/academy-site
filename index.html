@@ -132,14 +132,20 @@
   <header>
     <div class="hero">
       <div class="hero-top">
-        <svg class="crest" viewBox="0 0 64 64" role="img" aria-label="Er Zafar Ali Academy Logo">
+        <svg class="crest" viewBox="0 0 64 64" role="img" aria-label="Er Zafar Ali Academy Floral Logo">
           <circle cx="32" cy="32" r="29" fill="#08245e" stroke="#f4b400" stroke-width="3" />
-          <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(244,180,0,.45)" stroke-width="1" />
-          <polygon points="32,12 34,16 38,16 35,19 36,23 32,20 28,23 29,19 26,16 30,16" fill="#f4b400" />
-          <path d="M16 28 Q24 25 32 29 Q40 25 48 28 V41 Q40 38 32 42 Q24 38 16 41 Z" fill="#ffffff" />
-          <line x1="32" y1="29" x2="32" y2="42" stroke="#0b5ed7" stroke-width="1.6" />
-          <rect x="15" y="44" width="34" height="10" rx="5" fill="#f4b400" />
-          <text x="32" y="51.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#041336">EZA</text>
+          <g transform="translate(32 32)">
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#f4b400" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#fde68a" transform="rotate(45)" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#f4b400" transform="rotate(90)" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#fde68a" transform="rotate(135)" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#f4b400" transform="rotate(180)" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#fde68a" transform="rotate(225)" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#f4b400" transform="rotate(270)" />
+            <ellipse cx="0" cy="-14" rx="4.6" ry="9" fill="#fde68a" transform="rotate(315)" />
+            <circle cx="0" cy="0" r="6" fill="#ffffff" />
+            <circle cx="0" cy="0" r="3" fill="#0b5ed7" />
+          </g>
         </svg>
         <div class="hero-text">
           <h1 id="academyTitle">ER ZAFAR ALI <span>ACADEMY</span></h1>
@@ -243,19 +249,25 @@
         </div>
         <div class="row">
           <div>
-            <label for="mohalla">Mohalla *</label>
-            <input id="mohalla" required />
+            <label for="village">Village / Town (गाँव / शहर) *</label>
+            <input id="village" required />
           </div>
           <div>
-            <label for="street">Street *</label>
-            <input id="street" required />
+            <label for="postOffice">Post Office (डाकघर) *</label>
+            <input id="postOffice" required />
           </div>
         </div>
         <div class="row">
           <div>
-            <label for="city">City *</label>
-            <input id="city" required />
+            <label for="policeStation">Police Station (थाना) *</label>
+            <input id="policeStation" required />
           </div>
+          <div>
+            <label for="block">Block (प्रखंड) *</label>
+            <input id="block" required />
+          </div>
+        </div>
+        <div class="row">
           <div>
             <label for="district">District *</label>
             <select id="district" required>
@@ -300,15 +312,16 @@
               <option value="West Champaran">West Champaran</option>
             </select>
           </div>
+          <div>
+            <label for="pinCode">PIN Code (पिन कोड) *</label>
+            <input id="pinCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required />
+          </div>
         </div>
-        <label for="pinCode">PIN Code *</label>
-        <input id="pinCode" inputmode="numeric" maxlength="6" required />
         <button class="btn" type="submit">Submit Admission</button>
       </form>
       <div id="admMsg" class="msg hide"></div>
       <div id="idCardWrap" class="id-box hide">
-        <canvas id="idCanvas" width="720" height="440"></canvas>
-        <div class="meta">Signature wala Official ID Card approval ke baad Email par jayega.</div>
+        <canvas id="idCanvas" width="720" height="460"></canvas>
         <button class="btn ghost" id="dlIdBtn" type="button" style="margin-top:8px">Download Digital ID Card</button>
       </div>
     </section>
@@ -352,13 +365,12 @@
   <footer>
     Helpline: <a href="tel:+916206736230">6206736230</a> ·
     <a href="mailto:mr.zafarali.kas@gmail.com">mr.zafarali.kas@gmail.com</a>
-              </footer>
-    <script>
+  </footer>
+  <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
     let token = sessionStorage.getItem('eza_token') || '';
     let photoData = '';
-
-    function formatClassLabel(name) {
+      function formatClassLabel(name) {
       const m = String(name || '').trim().match(/^(?:Class\s*)?(\d{1,2})(?:st|nd|rd|th)?$/i);
       if (!m) return String(name || '');
       const n = Number(m[1]);
@@ -399,45 +411,112 @@
       });
     }
 
+    function drawFloralLogo(ctx, cx, cy, r) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#08245e';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#f4b400';
+      ctx.stroke();
+
+      for (let i = 0; i < 8; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI) / 4);
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.45, r * 0.16, r * 0.3, 0, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? '#f4b400' : '#fde68a';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.21, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.1, 0, Math.PI * 2);
+      ctx.fillStyle = '#0b5ed7';
+      ctx.fill();
+      ctx.restore();
+    }
+
     function drawDigitalId(info) {
       const canvas = document.getElementById('idCanvas');
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 720, 440);
+      ctx.fillRect(0, 0, 720, 460);
       ctx.fillStyle = '#061b49';
       ctx.fillRect(0, 0, 720, 96);
       ctx.fillStyle = '#f4b400';
       ctx.fillRect(0, 96, 720, 6);
-      ctx.font = 'bold 28px system-ui,sans-serif';
-      ctx.fillText('ER ZAFAR ALI ACADEMY', 26, 48);
+
+      drawFloralLogo(ctx, 56, 48, 30);
+
+      ctx.fillStyle = '#f4b400';
+      ctx.font = 'bold 27px system-ui,sans-serif';
+      ctx.fillText('ER ZAFAR ALI ACADEMY', 102, 46);
       ctx.fillStyle = '#e6eefc';
-      ctx.font = '16px system-ui,sans-serif';
-      ctx.fillText('Provisional Digital ID Card · Session 2026-27', 26, 76);
+      ctx.font = '15px system-ui,sans-serif';
+      ctx.fillText('Provisional Digital ID Card · Session 2026-27', 102, 74);
 
       ctx.strokeStyle = '#dce3ec';
       ctx.lineWidth = 2;
-      ctx.strokeRect(26, 124, 152, 190);
+      ctx.strokeRect(26, 120, 146, 182);
+
       const finish = () => {
         ctx.fillStyle = '#14213d';
-        ctx.font = 'bold 24px system-ui,sans-serif';
-        ctx.fillText(info.studentName, 204, 152);
-        ctx.font = '18px system-ui,sans-serif';
-        ctx.fillText('App No: ' + info.applicationNo, 204, 188);
-        ctx.fillText('Father: ' + info.fatherName, 204, 220);
-        ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium, 204, 252);
-        ctx.fillText('Batch: ' + info.batch + ' · DOB: ' + info.dob, 204, 284);
-        ctx.fillText('Mobile: ' + info.mobile, 204, 316);
+        ctx.font = 'bold 23px system-ui,sans-serif';
+        ctx.fillText(info.studentName, 194, 146);
+        ctx.font = '17px system-ui,sans-serif';
+        ctx.fillText('App No: ' + info.applicationNo, 194, 180);
+        ctx.fillText('Father: ' + info.fatherName, 194, 210);
+        ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium, 194, 240);
+        ctx.fillText('Batch: ' + info.batch + ' · DOB: ' + info.dob, 194, 270);
+        ctx.fillText('Mobile: ' + info.mobile, 194, 300);
+
         ctx.fillStyle = '#5c677d';
-        ctx.font = '15px system-ui,sans-serif';
-        ctx.fillText(info.address + ', ' + info.district + ' - ' + info.pinCode, 26, 368);
-        ctx.fillText('Helpline: 6206736230 · mr.zafarali.kas@gmail.com', 26, 404);
+        ctx.font = '14px system-ui,sans-serif';
+        ctx.fillText(info.address + ', ' + info.district + ' - ' + info.pinCode, 26, 336);
+        ctx.fillText('Helpline: 6206736230 · mr.zafarali.kas@gmail.com', 26, 358);
+
+        ctx.strokeStyle = '#dce3ec';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(26, 374);
+        ctx.lineTo(694, 374);
+        ctx.stroke();
+
+        ctx.fillStyle = '#dc3545';
+        ctx.font = 'bold 13.5px system-ui,sans-serif';
+        ctx.fillText('सूचना: यह प्रोविज़नल आईडी कार्ड है। सत्यापन के बाद ही', 26, 398);
+        ctx.fillText('प्रवेश मान्य होगा; दुरुपयोग दंडनीय है।', 26, 418);
+
+        ctx.fillStyle = '#061b49';
+        ctx.font = 'italic 22px Georgia,serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Er Zafar Ali', 595, 404);
+        ctx.strokeStyle = '#14213d';
+        ctx.beginPath();
+        ctx.moveTo(505, 412);
+        ctx.lineTo(685, 412);
+        ctx.stroke();
+        ctx.font = 'bold 13px system-ui,sans-serif';
+        ctx.fillText('ER ZAFAR ALI', 595, 430);
+        ctx.fillStyle = '#5c677d';
+        ctx.font = '11px system-ui,sans-serif';
+        ctx.fillText('Signature', 595, 446);
+        ctx.textAlign = 'left';
+
         document.getElementById('idCardWrap').classList.remove('hide');
       };
 
       if (!info.photoData) return finish();
       const img = new Image();
       img.onload = () => {
-        ctx.drawImage(img, 28, 126, 148, 186);
+        ctx.drawImage(img, 28, 122, 142, 178);
         finish();
       };
       img.onerror = finish;
@@ -486,10 +565,11 @@
       try {
         const file = document.getElementById('photoInput').files[0];
         if (!photoData && file) photoData = await compressPhoto(file);
-        const mohalla = document.getElementById('mohalla').value.trim();
-        const street = document.getElementById('street').value.trim();
-        const city = document.getElementById('city').value.trim();
-        const address = mohalla + ', ' + street + ', ' + city;
+        const village = document.getElementById('village').value.trim();
+        const postOffice = document.getElementById('postOffice').value.trim();
+        const policeStation = document.getElementById('policeStation').value.trim();
+        const block = document.getElementById('block').value.trim();
+        const address = 'Vill/Town: ' + village + ', PO: ' + postOffice + ', PS: ' + policeStation + ', Block: ' + block;
         const payload = {
           action: 'submitAdmission',
           studentName: document.getElementById('studentName').value.trim(),
@@ -501,9 +581,6 @@
           batch: document.getElementById('batch').value,
           mobile: document.getElementById('mobile').value.trim(),
           email: document.getElementById('email').value.trim(),
-          mohalla,
-          street,
-          city,
           address,
           district: document.getElementById('district').value,
           pinCode: document.getElementById('pinCode').value.trim(),
@@ -707,4 +784,3 @@
   </script>
 </body>
 </html>
-
