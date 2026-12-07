@@ -29,6 +29,10 @@
       padding: 0;
       border-bottom: 3px solid var(--gold);
     }
+    .banner-box {
+      width: 100%;
+      background: #061b49;
+    }
     .banner {
       display: block;
       width: 100%;
@@ -132,7 +136,9 @@
 <body>
   <header>
     <div class="wrap" style="padding:0">
-      <img class="banner" src="file_00000000d6048208b117096362582b32.png" alt="Er Zafar Ali Academy — Session 2026-27, Nursery to 12th, Free Education" />
+      <div class="banner-box">
+        <img id="bannerImg" class="banner" src="file_00000000d6048208b117096362582b32.png" alt="Er Zafar Ali Academy — Session 2026-27, Nursery to 12th, Free Education" />
+      </div>
       <div class="contact-bar">
         <a id="helplineLink" href="tel:+916206736230">Helpline: 6206736230</a>
         <a id="emailLink" href="mailto:mr.zafarali.kas@gmail.com">Email: mr.zafarali.kas@gmail.com</a>
@@ -257,6 +263,59 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
 
+    function autoTrimBanner(img) {
+      if (!img || !img.naturalWidth || img.dataset.trimmed) return;
+      try {
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const data = ctx.getImageData(0, 0, w, h).data;
+
+        const px = (x, y) => {
+          const i = (y * w + x) * 4;
+          return [data[i], data[i + 1], data[i + 2], data[i + 3]];
+        };
+        const bg = px(0, 0);
+        const sameAsBg = (x, y) => {
+          const p = px(x, y);
+          if (p[3] < 20) return true;
+          return Math.abs(p[0] - bg[0]) + Math.abs(p[1] - bg[1]) + Math.abs(p[2] - bg[2]) < 36;
+        };
+        const rowEmpty = (y) => {
+          const step = Math.max(1, Math.floor(w / 80));
+          for (let x = 0; x < w; x += step) {
+            if (!sameAsBg(x, y)) return false;
+          }
+          return true;
+        };
+
+        let top = 0;
+        while (top < h - 1 && rowEmpty(top)) top++;
+        let bottom = h - 1;
+        while (bottom > top && rowEmpty(bottom)) bottom--;
+
+        const cropH = bottom - top + 1;
+        if (cropH < 40 || cropH >= h - 4) return;
+
+        const out = document.createElement('canvas');
+        out.width = w;
+        out.height = cropH;
+        out.getContext('2d').drawImage(c, 0, top, w, cropH, 0, 0, w, cropH);
+        img.dataset.trimmed = '1';
+        img.src = out.toDataURL('image/png');
+      } catch (_) {}
+    }
+
+    const bannerImg = document.getElementById('bannerImg');
+    if (bannerImg) {
+      if (bannerImg.complete) autoTrimBanner(bannerImg);
+      else bannerImg.addEventListener('load', () => autoTrimBanner(bannerImg));
+    }
+
     const BIHAR_DISTRICTS = [
       'Araria','Arwal','Aurangabad','Banka','Begusarai','Bhagalpur','Bhojpur','Buxar',
       'Darbhanga','East Champaran','Gaya','Gopalganj','Jamui','Jehanabad','Kaimur',
@@ -282,15 +341,18 @@
       return n + 'th';
     }
 
-    function fillSelect(id, list, defaultVal, labelFn) {
+    function fillSelect(id, list, defaultVal, labelFn, placeholder) {
       const el = document.getElementById(id);
-      el.innerHTML = list.map((v) => {
+      const first = placeholder
+        ? `<option value=""${!defaultVal ? ' selected' : ''}>${placeholder}</option>`
+        : '';
+      el.innerHTML = first + list.map((v) => {
         const label = labelFn ? labelFn(v) : v;
         return `<option value="${v}"${v === defaultVal ? ' selected' : ''}>${label}</option>`;
       }).join('');
     }
 
-    fillSelect('district', BIHAR_DISTRICTS, 'Kishanganj');
+    fillSelect('district', BIHAR_DISTRICTS, '', null, '-- Select District --');
     fillSelect('className', FALLBACK_CLASSES, 'Nursery', formatClassLabel);
 
     function showMsg(el, text, type) {
@@ -361,7 +423,7 @@
         });
         if (!data.ok) return showMsg(msg, data.error || 'Submit failed', 'err');
         e.target.reset();
-        fillSelect('district', BIHAR_DISTRICTS, 'Kishanganj');
+        fillSelect('district', BIHAR_DISTRICTS, '', null, '-- Select District --');
         showMsg(msg, `Application submit ho gaya. Application No: ${data.applicationNo}`, 'ok');
       } catch (err) {
         showMsg(msg, err.message, 'err');
