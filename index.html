@@ -115,6 +115,15 @@
       font-weight: 600;
       background: #e9eef5;
     }
+    .id-box {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .id-box canvas { width: 100%; max-width: 360px; height: auto; border-radius: 8px; }
     footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 8px 14px 24px; }
     footer a { color: var(--brand); text-decoration: none; }
   </style>
@@ -198,8 +207,8 @@
             </select>
           </div>
           <div>
-            <label for="medium">Medium</label>
-            <select id="medium">
+            <label for="medium">Medium *</label>
+            <select id="medium" required>
               <option value="">-- Select Medium --</option>
               <option value="Hindi">Hindi</option>
               <option value="English">English</option>
@@ -209,8 +218,8 @@
         </div>
         <div class="row">
           <div>
-            <label for="batch">Batch</label>
-            <select id="batch">
+            <label for="batch">Batch *</label>
+            <select id="batch" required>
               <option value="">-- Select Batch --</option>
               <option value="Morning">Morning</option>
               <option value="Afternoon">Afternoon</option>
@@ -222,12 +231,34 @@
             <input id="mobile" inputmode="numeric" maxlength="10" required />
           </div>
         </div>
-        <label for="address">Address</label>
-        <input id="address" />
         <div class="row">
           <div>
-            <label for="district">District</label>
-            <select id="district">
+            <label for="email">Email ID *</label>
+            <input id="email" type="email" required />
+          </div>
+          <div>
+            <label for="photoInput">Student Photo *</label>
+            <input id="photoInput" type="file" accept="image/*" required />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="mohalla">Mohalla *</label>
+            <input id="mohalla" required />
+          </div>
+          <div>
+            <label for="street">Street *</label>
+            <input id="street" required />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="city">City *</label>
+            <input id="city" required />
+          </div>
+          <div>
+            <label for="district">District *</label>
+            <select id="district" required>
               <option value="">-- Select District --</option>
               <option value="Araria">Araria</option>
               <option value="Arwal">Arwal</option>
@@ -269,14 +300,17 @@
               <option value="West Champaran">West Champaran</option>
             </select>
           </div>
-          <div>
-            <label for="pinCode">PIN Code</label>
-            <input id="pinCode" inputmode="numeric" maxlength="6" />
-          </div>
         </div>
+        <label for="pinCode">PIN Code *</label>
+        <input id="pinCode" inputmode="numeric" maxlength="6" required />
         <button class="btn" type="submit">Submit Admission</button>
       </form>
       <div id="admMsg" class="msg hide"></div>
+      <div id="idCardWrap" class="id-box hide">
+        <canvas id="idCanvas" width="720" height="440"></canvas>
+        <div class="meta">Signature wala Official ID Card approval ke baad Email par jayega.</div>
+        <button class="btn ghost" id="dlIdBtn" type="button" style="margin-top:8px">Download Digital ID Card</button>
+      </div>
     </section>
 
     <section id="tab-status" class="card hide">
@@ -318,11 +352,11 @@
   <footer>
     Helpline: <a href="tel:+916206736230">6206736230</a> ·
     <a href="mailto:mr.zafarali.kas@gmail.com">mr.zafarali.kas@gmail.com</a>
-  </footer>
-
-  <script>
+              </footer>
+    <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
     let token = sessionStorage.getItem('eza_token') || '';
+    let photoData = '';
 
     function formatClassLabel(name) {
       const m = String(name || '').trim().match(/^(?:Class\s*)?(\d{1,2})(?:st|nd|rd|th)?$/i);
@@ -339,9 +373,91 @@
       el.className = 'msg' + (type ? ' ' + type : '');
     }
 
+    function compressPhoto(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Photo read failed'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid photo'));
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 240;
+            c.height = 300;
+            const ctx = c.getContext('2d');
+            const scale = Math.max(c.width / img.width, c.height / img.height);
+            const sw = c.width / scale;
+            const sh = c.height / scale;
+            const sx = (img.width - sw) / 2;
+            const sy = (img.height - sh) / 2;
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function drawDigitalId(info) {
+      const canvas = document.getElementById('idCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 720, 440);
+      ctx.fillStyle = '#061b49';
+      ctx.fillRect(0, 0, 720, 96);
+      ctx.fillStyle = '#f4b400';
+      ctx.fillRect(0, 96, 720, 6);
+      ctx.font = 'bold 28px system-ui,sans-serif';
+      ctx.fillText('ER ZAFAR ALI ACADEMY', 26, 48);
+      ctx.fillStyle = '#e6eefc';
+      ctx.font = '16px system-ui,sans-serif';
+      ctx.fillText('Provisional Digital ID Card · Session 2026-27', 26, 76);
+
+      ctx.strokeStyle = '#dce3ec';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(26, 124, 152, 190);
+      const finish = () => {
+        ctx.fillStyle = '#14213d';
+        ctx.font = 'bold 24px system-ui,sans-serif';
+        ctx.fillText(info.studentName, 204, 152);
+        ctx.font = '18px system-ui,sans-serif';
+        ctx.fillText('App No: ' + info.applicationNo, 204, 188);
+        ctx.fillText('Father: ' + info.fatherName, 204, 220);
+        ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium, 204, 252);
+        ctx.fillText('Batch: ' + info.batch + ' · DOB: ' + info.dob, 204, 284);
+        ctx.fillText('Mobile: ' + info.mobile, 204, 316);
+        ctx.fillStyle = '#5c677d';
+        ctx.font = '15px system-ui,sans-serif';
+        ctx.fillText(info.address + ', ' + info.district + ' - ' + info.pinCode, 26, 368);
+        ctx.fillText('Helpline: 6206736230 · mr.zafarali.kas@gmail.com', 26, 404);
+        document.getElementById('idCardWrap').classList.remove('hide');
+      };
+
+      if (!info.photoData) return finish();
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 28, 126, 148, 186);
+        finish();
+      };
+      img.onerror = finish;
+      img.src = info.photoData;
+    }
+
+    document.getElementById('photoInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      photoData = file ? await compressPhoto(file) : '';
+    });
+
+    document.getElementById('dlIdBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = 'EZA-Digital-ID.png';
+      a.href = document.getElementById('idCanvas').toDataURL('image/png');
+      a.click();
+    });
+
     async function apiGet(params) {
-      const url = API_URL + '?' + new URLSearchParams(params).toString();
-      const res = await fetch(url);
+      const res = await fetch(API_URL + '?' + new URLSearchParams(params).toString());
       return res.json();
     }
 
@@ -363,42 +479,54 @@
       });
     });
 
-    async function loadMeta() {
-      try {
-        const data = await apiGet({ action: 'meta' });
-        if (!data.ok) return;
-        const titleEl = document.getElementById('academyTitle');
-        const subEl = document.getElementById('academySub');
-        if (titleEl && data.settings && data.settings.ACADEMY_NAME) {
-          titleEl.textContent = data.settings.ACADEMY_NAME;
-        }
-        if (subEl && data.settings && data.settings.SESSION) {
-          subEl.textContent = 'Session ' + data.settings.SESSION + ' · Nursery to 12th · Free Education';
-        }
-      } catch (_) {}
-    }
-
     document.getElementById('admForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = document.getElementById('admMsg');
       showMsg(msg, 'Submit ho raha hai...', '');
       try {
-        const data = await apiPost({
+        const file = document.getElementById('photoInput').files[0];
+        if (!photoData && file) photoData = await compressPhoto(file);
+        const mohalla = document.getElementById('mohalla').value.trim();
+        const street = document.getElementById('street').value.trim();
+        const city = document.getElementById('city').value.trim();
+        const address = mohalla + ', ' + street + ', ' + city;
+        const payload = {
           action: 'submitAdmission',
-          studentName: document.getElementById('studentName').value,
-          fatherName: document.getElementById('fatherName').value,
-          motherName: document.getElementById('motherName').value,
+          studentName: document.getElementById('studentName').value.trim(),
+          fatherName: document.getElementById('fatherName').value.trim(),
+          motherName: document.getElementById('motherName').value.trim(),
           dob: document.getElementById('dob').value,
           className: document.getElementById('className').value,
           medium: document.getElementById('medium').value,
           batch: document.getElementById('batch').value,
-          mobile: document.getElementById('mobile').value,
-          address: document.getElementById('address').value,
+          mobile: document.getElementById('mobile').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          mohalla,
+          street,
+          city,
+          address,
           district: document.getElementById('district').value,
-          pinCode: document.getElementById('pinCode').value
-        });
+          pinCode: document.getElementById('pinCode').value.trim(),
+          photoData
+        };
+        const data = await apiPost(payload);
         if (!data.ok) return showMsg(msg, data.error || 'Submit failed', 'err');
+        drawDigitalId({
+          applicationNo: data.applicationNo,
+          studentName: payload.studentName,
+          fatherName: payload.fatherName,
+          className: payload.className,
+          medium: payload.medium,
+          batch: payload.batch,
+          dob: payload.dob,
+          mobile: payload.mobile,
+          address: payload.address,
+          district: payload.district,
+          pinCode: payload.pinCode,
+          photoData: payload.photoData
+        });
         e.target.reset();
+        photoData = '';
         showMsg(msg, 'Application submit ho gaya. Application No: ' + data.applicationNo, 'ok');
       } catch (err) {
         showMsg(msg, err.message, 'err');
@@ -413,18 +541,11 @@
         const d = await apiGet({ action: 'status', ref });
         if (!d.ok) return showMsg(out, d.error || 'Record nahi mila.', 'err');
         if (d.type === 'STUDENT') {
-          showMsg(
-            out,
-            d.studentName + ' · ' + formatClassLabel(d.className) + ' (' + d.section + ') · Roll No: ' + d.rollNo + ' · Status: ' + d.status,
-            'ok'
-          );
+          showMsg(out, d.studentName + ' · ' + formatClassLabel(d.className) + ' (' + d.section + ') · Roll No: ' + d.rollNo + ' · Status: ' + d.status, 'ok');
         } else {
           const extra = d.rollNo ? ' · Roll No: ' + d.rollNo : '';
-          showMsg(
-            out,
-            d.studentName + ' · ' + formatClassLabel(d.className) + ' · ' + d.applicationNo + ' · Status: ' + d.status + extra,
-            'ok'
-          );
+          const reason = d.rejectReason ? ' · Karan: ' + d.rejectReason : '';
+          showMsg(out, d.studentName + ' · ' + formatClassLabel(d.className) + ' · ' + d.applicationNo + ' · Status: ' + d.status + extra + reason, d.status === 'Rejected' ? 'err' : 'ok');
         }
       } catch (err) {
         showMsg(out, err.message, 'err');
@@ -436,10 +557,7 @@
       out.textContent = 'Loading...';
       try {
         const d = await apiGet({ action: 'notices' });
-        if (!d.ok || !d.notices.length) {
-          out.textContent = 'Abhi koi notice nahi hai.';
-          return;
-        }
+        if (!d.ok || !d.notices.length) return (out.textContent = 'Abhi koi notice nahi hai.');
         out.innerHTML = '';
         d.notices.forEach((n) => {
           const item = document.createElement('div');
@@ -452,10 +570,7 @@
           const meta = document.createElement('div');
           meta.className = 'meta';
           meta.textContent = n.body;
-          item.appendChild(strong);
-          item.appendChild(document.createTextNode(' '));
-          item.appendChild(pill);
-          item.appendChild(meta);
+          item.append(strong, ' ', pill, meta);
           out.appendChild(item);
         });
       } catch (err) {
@@ -497,113 +612,99 @@
     });
 
     async function reviewApp(applicationNo, decision) {
-      const d = await apiPost({ action: 'reviewAdmission', token, applicationNo, decision });
+      let rejectReason = '';
+      if (decision === 'Rejected') {
+        rejectReason = (prompt('Reject karne ka karan likho:') || '').trim();
+        if (!rejectReason) return;
+      }
+      const d = await apiPost({ action: 'reviewAdmission', token, applicationNo, decision, rejectReason });
       if (!d.ok) return alert(d.error || 'Failed');
-         loadAdmissions('Pending');
- }
-
- async function loadAdmissions(status) {
-   const out = document.getElementById('adminOut');
-   out.textContent = 'Loading...';
-   const d = await apiPost({ action: 'listAdmissions', token, status });
-   if (!d.ok) {
-     out.textContent = d.error || 'Error';
-     return;
-   }
-   if (!d.admissions.length) {
-     out.textContent = 'Koi record nahi hai.';
-     return;
-   }
-   out.innerHTML = '';
-   d.admissions.forEach((a) => {
-     const item = document.createElement('div');
-     item.className = 'item';
-     const strong = document.createElement('strong');
-     strong.textContent = a.studentName;
-     const pill = document.createElement('span');
-     pill.className = 'pill';
-     pill.textContent = a.status;
-     const meta = document.createElement('div');
-     meta.className = 'meta';
-     meta.textContent =
-       'Father: ' + a.fatherName + ' · ' + formatClassLabel(a.className) +
-       ' · ' + a.medium + ' · ' + a.mobile + ' · ' + a.district;
-     item.appendChild(strong);
-     item.appendChild(document.createTextNode(' (' + a.applicationNo + ') '));
-     item.appendChild(pill);
-     item.appendChild(meta);
-     if (a.rollNo) {
-       const rDiv = document.createElement('div');
-       rDiv.className = 'meta';
-       rDiv.textContent = 'Roll No: ' + a.rollNo;
-       item.appendChild(rDiv);
-     }
-     if (a.status === 'Pending') {
-       const actions = document.createElement('div');
-       actions.style.marginTop = '8px';
-       actions.style.display = 'flex';
-       actions.style.gap = '8px';
-       const okBtn = document.createElement('button');
-       okBtn.type = 'button';
-       okBtn.className = 'btn ok';
-       okBtn.textContent = 'Approve';
-       okBtn.addEventListener('click', () => reviewApp(a.applicationNo, 'Approved'));
-       const badBtn = document.createElement('button');
-       badBtn.type = 'button';
-       badBtn.className = 'btn bad';
-       badBtn.textContent = 'Reject';
-       badBtn.addEventListener('click', () => reviewApp(a.applicationNo, 'Rejected'));
-       actions.appendChild(okBtn);
-       actions.appendChild(badBtn);
-       item.appendChild(actions);
-     }
-     out.appendChild(item);
-   });
- }
-     async function loadStudents() {
-   const out = document.getElementById('adminOut');
-   out.textContent = 'Loading...';
-   const d = await apiPost({ action: 'listStudents', token });
-   if (!d.ok) {
-     out.textContent = d.error || 'Error';
-     return;
-   }
-   if (!d.students.length) {
-     out.textContent = 'Abhi koi student nahi hai.';
-     return;
-   }
-   out.innerHTML = '';
-   d.students.forEach((s) => {
-     const item = document.createElement('div');
-     item.className = 'item';
-     const strong = document.createElement('strong');
-     strong.textContent = s.studentName;
-     const pill = document.createElement('span');
-     pill.className = 'pill';
-     pill.textContent = s.status;
-     const meta = document.createElement('div');
-     meta.className = 'meta';
-     meta.textContent =
-       'Father: ' + s.fatherName + ' · ' + formatClassLabel(s.className) +
-       ' (' + s.section + ') · ' + s.mobile + ' · ' + s.district;
-     item.appendChild(strong);
-     item.appendChild(document.createTextNode(' · ' + s.rollNo + ' '));
-     item.appendChild(pill);
-     item.appendChild(meta);
-     out.appendChild(item);
-   });
- }
-
- document.getElementById('loadPendingBtn').addEventListener('click', () => loadAdmissions('Pending'));
- document.getElementById('loadAllAdmBtn').addEventListener('click', () => loadAdmissions(''));
- document.getElementById('loadStudentsBtn').addEventListener('click', loadStudents);
-
- loadMeta();
- if (token) {
-   syncAdminUI({ name: 'Admin', role: 'Owner' });
-   loadAdmissions('Pending');
+      loadAdmissions('Pending');
     }
-       </script>
+
+    async function loadAdmissions(status) {
+      const out = document.getElementById('adminOut');
+      out.textContent = 'Loading...';
+      const d = await apiPost({ action: 'listAdmissions', token, status });
+      if (!d.ok) return (out.textContent = d.error || 'Error');
+      if (!d.admissions.length) return (out.textContent = 'Koi record nahi hai.');
+      out.innerHTML = '';
+      d.admissions.forEach((a) => {
+        const item = document.createElement('div');
+        item.className = 'item';
+        const strong = document.createElement('strong');
+        strong.textContent = a.studentName;
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = a.status;
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = 'Father: ' + a.fatherName + ' · ' + formatClassLabel(a.className) + ' · ' + a.medium + ' · ' + a.mobile + ' · ' + a.district;
+        item.append(strong, ' (' + a.applicationNo + ') ', pill, meta);
+        if (a.rollNo) {
+          const r = document.createElement('div');
+          r.className = 'meta';
+          r.textContent = 'Roll No: ' + a.rollNo;
+          item.appendChild(r);
+        }
+        if (a.rejectReason) {
+          const rr = document.createElement('div');
+          rr.className = 'meta';
+          rr.textContent = 'Karan: ' + a.rejectReason;
+          item.appendChild(rr);
+        }
+        if (a.status === 'Pending') {
+          const row = document.createElement('div');
+          row.style.cssText = 'margin-top:8px;display:flex;gap:8px';
+          const okBtn = document.createElement('button');
+          okBtn.type = 'button';
+          okBtn.className = 'btn ok';
+          okBtn.textContent = 'Approve';
+          okBtn.addEventListener('click', () => reviewApp(a.applicationNo, 'Approved'));
+          const badBtn = document.createElement('button');
+          badBtn.type = 'button';
+          badBtn.className = 'btn bad';
+          badBtn.textContent = 'Reject';
+          badBtn.addEventListener('click', () => reviewApp(a.applicationNo, 'Rejected'));
+          row.append(okBtn, badBtn);
+          item.appendChild(row);
+        }
+        out.appendChild(item);
+      });
+    }
+
+    async function loadStudents() {
+      const out = document.getElementById('adminOut');
+      out.textContent = 'Loading...';
+      const d = await apiPost({ action: 'listStudents', token });
+      if (!d.ok) return (out.textContent = d.error || 'Error');
+      if (!d.students.length) return (out.textContent = 'Abhi koi student nahi hai.');
+      out.innerHTML = '';
+      d.students.forEach((s) => {
+        const item = document.createElement('div');
+        item.className = 'item';
+        const strong = document.createElement('strong');
+        strong.textContent = s.studentName;
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = s.status;
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = 'Father: ' + s.fatherName + ' · ' + formatClassLabel(s.className) + ' (' + s.section + ') · ' + s.mobile + ' · ' + s.district;
+        item.append(strong, ' · ' + s.rollNo + ' ', pill, meta);
+        out.appendChild(item);
+      });
+    }
+
+    document.getElementById('loadPendingBtn').addEventListener('click', () => loadAdmissions('Pending'));
+    document.getElementById('loadAllAdmBtn').addEventListener('click', () => loadAdmissions(''));
+    document.getElementById('loadStudentsBtn').addEventListener('click', loadStudents);
+
+    if (token) {
+      syncAdminUI({ name: 'Admin', role: 'Owner' });
+      loadAdmissions('Pending');
+    }
+  </script>
 </body>
 </html>
 
