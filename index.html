@@ -109,6 +109,7 @@
       border-radius: 8px;
       font-size: 15px;
       background: #fff;
+      color: var(--ink);
     }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
@@ -225,6 +226,7 @@
             <select id="medium">
               <option value="Hindi">Hindi</option>
               <option value="English">English</option>
+              <option value="Urdu">Urdu</option>
             </select>
           </div>
         </div>
@@ -233,6 +235,7 @@
             <label for="batch">Batch</label>
             <select id="batch">
               <option value="Morning">Morning</option>
+              <option value="Afternoon">Afternoon</option>
               <option value="Evening">Evening</option>
             </select>
           </div>
@@ -315,6 +318,7 @@
       '6th','7th','8th','9th','10th','11th','12th'
     ];
 
+    let classList = FALLBACK_CLASSES.slice();
     let token = sessionStorage.getItem('eza_token') || '';
 
     function formatClassLabel(name) {
@@ -329,17 +333,27 @@
 
     function fillSelect(id, list, defaultVal, labelFn, placeholder) {
       const el = document.getElementById(id);
-      const first = placeholder
-        ? `<option value=""${!defaultVal ? ' selected' : ''}>${placeholder}</option>`
-        : '';
-      el.innerHTML = first + list.map((v) => {
-        const label = labelFn ? labelFn(v) : v;
-        return `<option value="${v}"${v === defaultVal ? ' selected' : ''}>${label}</option>`;
-      }).join('');
+      if (!el) return;
+      el.innerHTML = '';
+      if (placeholder) {
+        const opt0 = document.createElement('option');
+        opt0.value = '';
+        opt0.textContent = placeholder;
+        if (!defaultVal) opt0.selected = true;
+        el.appendChild(opt0);
+      }
+      for (let i = 0; i < list.length; i++) {
+        const v = list[i];
+        const opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = labelFn ? labelFn(v) : v;
+        if (v === defaultVal) opt.selected = true;
+        el.appendChild(opt);
+      }
     }
 
     fillSelect('district', BIHAR_DISTRICTS, '', null, '-- Select District --');
-    fillSelect('className', FALLBACK_CLASSES, '', formatClassLabel, '-- Select Class --');
+    fillSelect('className', classList, '', formatClassLabel, '-- Select Class --');
 
     function showMsg(el, text, type) {
       el.textContent = text;
@@ -380,10 +394,11 @@
           titleEl.textContent = data.settings.ACADEMY_NAME;
         }
         if (subEl && data.settings && data.settings.SESSION) {
-          subEl.textContent = `Session ${data.settings.SESSION} · Nursery to 12th · Free Education`;
+          subEl.textContent = 'Session ' + data.settings.SESSION + ' · Nursery to 12th · Free Education';
         }
         if (Array.isArray(data.classes) && data.classes.length) {
-          fillSelect('className', data.classes.map((c) => c.name), '', formatClassLabel, '-- Select Class --');
+          classList = data.classes.map((c) => c.name);
+          fillSelect('className', classList, '', formatClassLabel, '-- Select Class --');
         }
       } catch (_) {}
     }
@@ -410,8 +425,8 @@
         if (!data.ok) return showMsg(msg, data.error || 'Submit failed', 'err');
         e.target.reset();
         fillSelect('district', BIHAR_DISTRICTS, '', null, '-- Select District --');
-        fillSelect('className', FALLBACK_CLASSES, '', formatClassLabel, '-- Select Class --');
-        showMsg(msg, `Application submit ho gaya. Application No: ${data.applicationNo}`, 'ok');
+        fillSelect('className', classList, '', formatClassLabel, '-- Select Class --');
+        showMsg(msg, 'Application submit ho gaya. Application No: ' + data.applicationNo, 'ok');
       } catch (err) {
         showMsg(msg, err.message, 'err');
       }
@@ -425,10 +440,18 @@
         const d = await apiGet({ action: 'status', ref });
         if (!d.ok) return showMsg(out, d.error || 'Record nahi mila.', 'err');
         if (d.type === 'STUDENT') {
-          showMsg(out, `${d.studentName} · ${formatClassLabel(d.className)} (${d.section}) · Roll No: ${d.rollNo} · Status: ${d.status}`, 'ok');
+          showMsg(
+            out,
+            d.studentName + ' · ' + formatClassLabel(d.className) + ' (' + d.section + ') · Roll No: ' + d.rollNo + ' · Status: ' + d.status,
+            'ok'
+          );
         } else {
-          const extra = d.rollNo ? ` · Roll No: ${d.rollNo}` : '';
-          showMsg(out, `${d.studentName} · ${formatClassLabel(d.className)} · ${d.applicationNo} · Status: ${d.status}${extra}`, 'ok');
+          const extra = d.rollNo ? ' · Roll No: ' + d.rollNo : '';
+          showMsg(
+            out,
+            d.studentName + ' · ' + formatClassLabel(d.className) + ' · ' + d.applicationNo + ' · Status: ' + d.status + extra,
+            'ok'
+          );
         }
       } catch (err) {
         showMsg(out, err.message, 'err');
@@ -444,12 +467,24 @@
           out.textContent = 'Abhi koi notice nahi hai.';
           return;
         }
-        out.innerHTML = d.notices.map((n) => `
-          <div class="item">
-            <strong>${n.title}</strong> <span class="pill">${n.category || 'Notice'}</span>
-            <div class="meta">${n.body}</div>
-          </div>
-        `).join('');
+        out.innerHTML = '';
+        d.notices.forEach((n) => {
+          const item = document.createElement('div');
+          item.className = 'item';
+          const strong = document.createElement('strong');
+          strong.textContent = n.title;
+          const pill = document.createElement('span');
+          pill.className = 'pill';
+          pill.textContent = n.category || 'Notice';
+          const meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = n.body;
+          item.appendChild(strong);
+          item.appendChild(document.createTextNode(' '));
+          item.appendChild(pill);
+          item.appendChild(meta);
+          out.appendChild(item);
+        });
       } catch (err) {
         out.textContent = err.message;
       }
@@ -458,7 +493,7 @@
     function syncAdminUI(admin) {
       document.getElementById('loginBox').classList.toggle('hide', !!token);
       document.getElementById('panelBox').classList.toggle('hide', !token);
-      if (admin) document.getElementById('adminInfo').textContent = `${admin.name} (${admin.role})`;
+      if (admin) document.getElementById('adminInfo').textContent = admin.name + ' (' + admin.role + ')';
     }
 
     document.getElementById('loginBtn').addEventListener('click', async () => {
@@ -488,6 +523,12 @@
       syncAdminUI(null);
     });
 
+    async function reviewApp(applicationNo, decision) {
+      const d = await apiPost({ action: 'reviewAdmission', token, applicationNo, decision });
+      if (!d.ok) return alert(d.error || 'Failed');
+      loadAdmissions('Pending');
+    }
+
     async function loadAdmissions(status) {
       const out = document.getElementById('adminOut');
       out.textContent = 'Loading...';
@@ -500,45 +541,18 @@
         out.textContent = 'Koi record nahi hai.';
         return;
       }
-      out.innerHTML = d.admissions.map((a) => `
-        <div class="item">
-          <strong>${a.studentName}</strong> (${a.applicationNo}) <span class="pill">${a.status}</span>
-          <div class="meta">Father: ${a.fatherName} · ${formatClassLabel(a.className)} · ${a.medium} · ${a.mobile} · ${a.district}</div>
-          ${a.rollNo ? `<div class="meta">Roll No: <strong>${a.rollNo}</strong></div>` : ''}
-          ${a.status === 'Pending' ? `
-            <div style="margin-top:8px;display:flex;gap:8px">
-              <button class="btn ok" onclick="reviewApp('${a.applicationNo}','Approved')">Approve</button>
-              <button class="btn bad" onclick="reviewApp('${a.applicationNo}','Rejected')">Reject</button>
-            </div>
-          ` : ''}
-        </div>
-      `).join('');
-    }
+      out.innerHTML = '';
+      d.admissions.forEach((a) => {
+        const item = document.createElement('div');
+        item.className = 'item';
 
-    window.reviewApp = async function(applicationNo, decision) {
-      const d = await apiPost({ action: 'reviewAdmission', token, applicationNo, decision });
-      if (!d.ok) return alert(d.error || 'Failed');
-      loadAdmissions('Pending');
-    };
+        const strong = document.createElement('strong');
+        strong.textContent = a.studentName;
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = a.status;
 
-    async function loadStudents() {
-      const out = document.getElementById('adminOut');
-      out.textContent = 'Loading...';
-      const d = await apiPost({ action: 'listStudents', token });
-      if (!d.ok) {
-        out.textContent = d.error || 'Error';
-        return;
-      }
-      if (!d.students.length) {
-        out.textContent = 'Abhi koi student nahi hai.';
-        return;
-      }
-      out.innerHTML = d.students.map((s) => `
-        <div class="item">
-          <strong>${s.studentName}</strong> · ${s.rollNo} <span class="pill">${s.status}</span>
-          <div class="meta">Father: ${s.fatherName} · ${formatClassLabel(s.className)} (${s.section}) · ${s.mobile} · ${s.district}</div>
-        </div>
-      `).join('');
-    }
-
-    document.
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent =
+          'Father: ' + a.fatherName + ' · ' + format
