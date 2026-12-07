@@ -1,197 +1,457 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ER ZAFAR ALI ACADEMY — Nursery se 12th</title>
-  <meta name="description" content="ER ZAFAR ALI ACADEMY: Nursery se Class 12 tak nishulk shiksha, online admission, roll number status aur WhatsApp help.">
-  <link rel="icon" type="image/png" href="file_00000000939c820bae8ca867c7add7c4.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Er Zafar Ali Academy — Portal</title>
   <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #14213d;
+      --muted: #5c677d;
+      --brand: #0b5ed7;
+      --ok: #198754;
+      --bad: #dc3545;
+      --line: #dce3ec;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 76px; }
-    .hero { background: linear-gradient(135deg, #162b4d, #0f4c5c); color: #fff; padding: 24px 16px 22px; }
-    .brand-container { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-    .logo { width: 75px; height: 75px; border-radius: 50%; object-fit: cover; background: #fff; border: 2.5px solid rgba(255,255,255,.8); flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-    .brand-text { flex-grow: 1; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
-    .badge { display: inline-block; background: rgba(255,255,255,.16); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    h1 { margin: 6px 0 2px; font-size: 22px; line-height: 1.2; font-weight: 800; }
-    .sub { margin: 0 0 14px; font-size: 14px; opacity: .92; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #047857; color: #fff; padding: 11px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; border: 0; cursor: pointer; }
-    .btn-wa { background: #16a34a; }
-    .btn-dark { background: #1e293b; }
-    .notice { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 12px; padding: 12px 14px; margin: 14px 0; font-size: 14px; font-weight: 600; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin: 14px 0; }
-    h2 { margin: 0 0 10px; font-size: 17px; color: #162b4d; }
-    input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #fff; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
-    .tile { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
-    .tile b { display: block; font-size: 14px; margin-bottom: 4px; color: #0f172a; }
-    .tile span { font-size: 13px; color: #475569; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    details { border-top: 1px solid #e2e8f0; padding: 10px 0; }
-    details:first-of-type { border-top: 0; padding-top: 2px; }
-    summary { font-weight: 700; font-size: 14px; cursor: pointer; }
-    details p { margin: 6px 0 0; font-size: 13px; color: #475569; line-height: 1.5; }
-    #out { margin-top: 12px; font-size: 14px; line-height: 1.6; }
-    .wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: #16a34a; color: #fff; padding: 12px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 16px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tabs button {
+      flex: 1 1 110px;
+      padding: 10px 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tabs button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .hide { display: none; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.ok { background: var(--ok); width: auto; padding: 7px 12px; font-size: 13px; }
+    .btn.bad { background: var(--bad); width: auto; padding: 7px 12px; font-size: 13px; }
+    .btn.ghost { background: #e9eef5; color: var(--ink); width: auto; padding: 8px 12px; font-size: 13px; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eef4ff;
+      font-size: 14px;
+    }
+    .msg.err { background: #fdecee; color: #842029; }
+    .msg.ok { background: #e8f6ef; color: #0f5132; }
+    .item {
+      border-top: 1px solid var(--line);
+      padding: 12px 0;
+    }
+    .item:first-child { border-top: 0; padding-top: 0; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e9eef5;
+    }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="wrap">
-      <div class="brand-container">
-        <img src="file_00000000939c820bae8ca867c7add7c4.png" alt="ER ZAFAR ALI ACADEMY Logo" class="logo" onerror="this.style.display='none'">
-        <div class="brand-text">
-          <span class="badge">Nishulk Shiksha Seva • Nursery se 12th</span>
-          <h1>ER ZAFAR ALI ACADEMY</h1>
+  <header>
+    <div class="wrap" style="padding:0">
+      <h1 id="academyTitle">ER ZAFAR ALI ACADEMY</h1>
+      <p id="academySub">Nursery to Class 12 · Bihar · Free Education</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs">
+      <button class="active" data-tab="admission">Admission</button>
+      <button data-tab="status">Status</button>
+      <button data-tab="notices">Notices</button>
+      <button data-tab="admin">Admin</button>
+    </nav>
+
+    <section id="tab-admission" class="card">
+      <form id="admForm">
+        <div class="row">
+          <div>
+            <label for="studentName">Student Name *</label>
+            <input id="studentName" required />
+          </div>
+          <div>
+            <label for="fatherName">Father Name *</label>
+            <input id="fatherName" required />
+          </div>
         </div>
+        <div class="row">
+          <div>
+            <label for="motherName">Mother Name</label>
+            <input id="motherName" />
+          </div>
+          <div>
+            <label for="dob">Date of Birth</label>
+            <input id="dob" type="date" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="className">Class *</label>
+            <select id="className" required></select>
+          </div>
+          <div>
+            <label for="medium">Medium</label>
+            <select id="medium">
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="batch">Batch</label>
+            <select id="batch">
+              <option value="Morning">Morning</option>
+              <option value="Evening">Evening</option>
+            </select>
+          </div>
+          <div>
+            <label for="mobile">Mobile (10 digits) *</label>
+            <input id="mobile" inputmode="numeric" maxlength="10" required />
+          </div>
+        </div>
+        <label for="address">Address</label>
+        <input id="address" />
+        <div class="row">
+          <div>
+            <label for="district">District</label>
+            <select id="district"></select>
+          </div>
+          <div>
+            <label for="pinCode">PIN Code</label>
+            <input id="pinCode" inputmode="numeric" maxlength="6" />
+          </div>
+        </div>
+        <button class="btn" type="submit">Submit Admission</button>
+      </form>
+      <div id="admMsg" class="msg hide"></div>
+    </section>
+
+    <section id="tab-status" class="card hide">
+      <label for="refInput">Application No ya Roll No</label>
+      <input id="refInput" placeholder="APP-2026-001 ya EZA-2026-001" />
+      <button class="btn" id="statusBtn" type="button">Check Status</button>
+      <div id="statusOut" class="msg hide"></div>
+    </section>
+
+    <section id="tab-notices" class="card hide">
+      <div id="noticesOut" class="meta">Loading...</div>
+    </section>
+
+    <section id="tab-admin" class="card hide">
+      <div id="loginBox">
+        <label for="admEmail">Admin Email</label>
+        <input id="admEmail" type="email" value="mr.zafarali.kas@gmail.com" />
+        <label for="admPass">Password</label>
+        <input id="admPass" type="password" />
+        <button class="btn" id="loginBtn" type="button">Login</button>
+        <div id="loginMsg" class="msg hide"></div>
       </div>
 
-      <p class="sub">Online admission, roll number status aur seedha WhatsApp support ek hi jagah.</p>
-      <div class="row">
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec" target="_blank" rel="noopener">Online Admission Form</a>
-        <a class="btn btn-wa" href="https://wa.me/916206736230?text=Namaste%20ER%20ZAFAR%20ALI%20ACADEMY%2C%20mujhe%20admission%20ki%20jankari%20chahiye." target="_blank" rel="noopener">WhatsApp Help</a>
-        <a class="btn btn-dark" href="tel:+916206736230">Call: 6206736230</a>
+      <div id="panelBox" class="hide">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong id="adminInfo">Admin</strong>
+          <div>
+            <button class="btn ghost" id="loadPendingBtn" type="button">Pending</button>
+            <button class="btn ghost" id="loadAllAdmBtn" type="button">All Admissions</button>
+            <button class="btn ghost" id="loadStudentsBtn" type="button">Students</button>
+            <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
+          </div>
+        </div>
+        <div id="adminOut" style="margin-top:12px"></div>
       </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="notice">
-      Suchna: Admission bilkul nishulk hai. Form bharne ke baad apna Roll Number sambhal kar rakhein.
-    </div>
-
-    <div class="card">
-      <h2>Roll Number Status Check</h2>
-      <input id="roll" type="text" placeholder="Apna Roll Number daalein">
-      <div class="row">
-        <button class="btn" type="button" onclick="checkStatus()">Status Dekhein</button>
-        <button class="btn btn-wa" type="button" onclick="sendRollWhatsApp()">WhatsApp par Status Puchhein</button>
-      </div>
-      <div id="out"></div>
-    </div>
-
-    <div class="card">
-      <h2>WhatsApp par Apna Sawal Bhejein</h2>
-      <input id="sname" type="text" placeholder="Student ka naam">
-      <select id="sclass">
-        <option value="">Class chunein</option>
-        <option>Nursery</option>
-        <option>LKG</option>
-        <option>UKG</option>
-        <option>Class 1 - 5</option>
-        <option>Class 6 - 8</option>
-        <option>Class 9 - 10</option>
-        <option>Class 11 - 12</option>
-      </select>
-      <select id="stopic">
-        <option value="Naya Admission">Naya Admission</option>
-        <option value="ID Card / Admission Slip">ID Card / Admission Slip</option>
-        <option value="Batch aur Timing">Batch aur Timing</option>
-        <option value="Books aur Notes">Books aur Notes</option>
-      </select>
-      <button class="btn btn-wa" type="button" onclick="sendInquiry()">WhatsApp par Bhejein</button>
-    </div>
-
-    <div class="card">
-      <h2>Classes</h2>
-      <div class="chips">
-        <span class="chip">Nursery – UKG</span>
-        <span class="chip">Class 1 – 5</span>
-        <span class="chip">Class 6 – 8</span>
-        <span class="chip">Class 9 – 10</span>
-        <span class="chip">Class 11 – 12</span>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Suvidhayein</h2>
-      <div class="grid">
-        <div class="tile"><b>Online Form</b><span>Mobile se turant admission apply karein.</span></div>
-        <div class="tile"><b>WhatsApp Verification</b><span>Phone verification aur update seedha WhatsApp par.</span></div>
-        <div class="tile"><b>Admission Slip</b><span>Submit ke baad turant print ya save.</span></div>
-        <div class="tile"><b>Digital ID Card</b><span>Personalized ID card email par.</span></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Aksar Puchhe Jane Wale Sawal</h2>
-      <details>
-        <summary>Admission ke liye kaunse kagaz chahiye?</summary>
-        <p>Student ka naam, janm tithi, class, parent ka naam aur chalu WhatsApp number taiyar rakhein.</p>
-      </details>
-      <details>
-        <summary>Admission slip ya ID card nahi mila to kya karein?</summary>
-        <p>Upar Roll Number daal kar "WhatsApp par Status Puchhein" dabayein.</p>
-      </details>
-      <details>
-        <summary>Fees kitni lagti hai?</summary>
-        <p>ER ZAFAR ALI ACADEMY mein Nursery se 12th tak nishulk shiksha seva di jaati hai.</p>
-      </details>
-    </div>
-
-    <div class="card">
-      <div class="row">
-        <button class="btn btn-dark" type="button" onclick="shareSite()">Website Share Karein</button>
-        <a class="btn btn-wa" href="https://wa.me/916206736230" target="_blank" rel="noopener">WhatsApp: 6206736230</a>
-      </div>
-    </div>
-  </div>
-
-  <a class="wa-float" href="https://wa.me/916206736230?text=Namaste%20ER%20ZAFAR%20ALI%20ACADEMY" target="_blank" rel="noopener">WhatsApp</a>
+    </section>
+  </main>
 
   <script>
-    const API = 'https://script.google.com/macros/s/AKfycbwVOM7YN1N_4kvHUVpuY-InQaMIIKAzo1MrOxGwNZMkKnmU3N9Z11ThSX57U0U831fX/exec';
-    const WA = '916206736230';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
 
-    function openWA(msg) {
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    const BIHAR_DISTRICTS = [
+      'Araria','Arwal','Aurangabad','Banka','Begusarai','Bhagalpur','Bhojpur','Buxar',
+      'Darbhanga','East Champaran','Gaya','Gopalganj','Jamui','Jehanabad','Kaimur',
+      'Katihar','Khagaria','Kishanganj','Lakhisarai','Madhepura','Madhubani','Munger',
+      'Muzaffarpur','Nalanda','Nawada','Patna','Purnia','Rohtas','Saharsa','Samastipur',
+      'Saran','Sheikhpura','Sheohar','Sitamarhi','Siwan','Supaul','Vaishali','West Champaran'
+    ];
+
+    const FALLBACK_CLASSES = [
+      'Nursery','LKG','UKG','Class 1','Class 2','Class 3','Class 4','Class 5',
+      'Class 6','Class 7','Class 8','Class 9','Class 10','Class 11','Class 12'
+    ];
+
+    let token = sessionStorage.getItem('eza_token') || '';
+
+    function fillSelect(id, list, defaultVal) {
+      const el = document.getElementById(id);
+      el.innerHTML = list.map((v) =>
+        `<option value="${v}"${v === defaultVal ? ' selected' : ''}>${v}</option>`
+      ).join('');
     }
 
-    function sendRollWhatsApp() {
-      const roll = document.getElementById('roll').value.trim();
-      const msg = roll
-        ? 'Namaste ER ZAFAR ALI ACADEMY, mera Roll Number ' + roll + ' hai. Admission status bataiye.'
-        : 'Namaste ER ZAFAR ALI ACADEMY, mujhe apna admission status pata karna hai.';
-      openWA(msg);
+    fillSelect('district', BIHAR_DISTRICTS, 'Kishanganj');
+    fillSelect('className', FALLBACK_CLASSES, 'Nursery');
+
+    function showMsg(el, text, type) {
+      el.textContent = text;
+      el.className = 'msg' + (type ? ' ' + type : '');
     }
 
-    function sendInquiry() {
-      const name = document.getElementById('sname').value.trim() || 'Student';
-      const cls = document.getElementById('sclass').value || 'Batana hai';
-      const topic = document.getElementById('stopic').value;
-      openWA('Namaste ER ZAFAR ALI ACADEMY\nNaam: ' + name + '\nClass: ' + cls + '\nVishay: ' + topic);
+    async function apiGet(params) {
+      const url = API_URL + '?' + new URLSearchParams(params).toString();
+      const res = await fetch(url);
+      return res.json();
     }
 
-    function shareSite() {
-      const url = location.href;
-      if (navigator.share) {
-        navigator.share({ title: 'ER ZAFAR ALI ACADEMY', text: 'Online admission aur status check:', url }).catch(function () {});
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    document.querySelectorAll('.tabs button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('main > section').forEach((s) => s.classList.toggle('hide', s.id !== 'tab-' + tab));
+        if (tab === 'notices') loadNotices();
+      });
+    });
+
+    async function loadMeta() {
+      try {
+        const data = await apiGet({ action: 'meta' });
+        if (!data.ok) return;
+        if (data.settings && data.settings.ACADEMY_NAME) {
+          document.getElementById('academyTitle').textContent = data.settings.ACADEMY_NAME;
+        }
+        if (data.settings && data.settings.SESSION) {
+          document.getElementById('academySub').textContent =
+            `Session ${data.settings.SESSION} · Nursery to Class 12 · Free Education`;
+        }
+        if (Array.isArray(data.classes) && data.classes.length) {
+          fillSelect('className', data.classes.map((c) => c.name), data.classes[0].name);
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById('admForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('admMsg');
+      showMsg(msg, 'Submit ho raha hai...', '');
+      try {
+        const data = await apiPost({
+          action: 'submitAdmission',
+          studentName: document.getElementById('studentName').value,
+          fatherName: document.getElementById('fatherName').value,
+          motherName: document.getElementById('motherName').value,
+          dob: document.getElementById('dob').value,
+          className: document.getElementById('className').value,
+          medium: document.getElementById('medium').value,
+          batch: document.getElementById('batch').value,
+          mobile: document.getElementById('mobile').value,
+          address: document.getElementById('address').value,
+          district: document.getElementById('district').value,
+          pinCode: document.getElementById('pinCode').value
+        });
+        if (!data.ok) return showMsg(msg, data.error || 'Submit failed', 'err');
+        e.target.reset();
+        fillSelect('district', BIHAR_DISTRICTS, 'Kishanganj');
+        showMsg(msg, `Application submit ho gaya. Application No: ${data.applicationNo}`, 'ok');
+      } catch (err) {
+        showMsg(msg, err.message, 'err');
+      }
+    });
+
+    document.getElementById('statusBtn').addEventListener('click', async () => {
+      const ref = document.getElementById('refInput').value.trim();
+      const out = document.getElementById('statusOut');
+      showMsg(out, 'Check ho raha hai...', '');
+      try {
+        const d = await apiGet({ action: 'status', ref });
+        if (!d.ok) return showMsg(out, d.error || 'Record nahi mila.', 'err');
+        if (d.type === 'STUDENT') {
+          showMsg(out, `${d.studentName} · ${d.className} (${d.section}) · Roll No: ${d.rollNo} · Status: ${d.status}`, 'ok');
+        } else {
+          const extra = d.rollNo ? ` · Roll No: ${d.rollNo}` : '';
+          showMsg(out, `${d.studentName} · ${d.className} · ${d.applicationNo} · Status: ${d.status}${extra}`, 'ok');
+        }
+      } catch (err) {
+        showMsg(out, err.message, 'err');
+      }
+    });
+
+    async function loadNotices() {
+      const out = document.getElementById('noticesOut');
+      out.textContent = 'Loading...';
+      try {
+        const d = await apiGet({ action: 'notices' });
+        if (!d.ok || !d.notices.length) {
+          out.textContent = 'Abhi koi notice nahi hai.';
+          return;
+        }
+        out.innerHTML = d.notices.map((n) => `
+          <div class="item">
+            <strong>${n.title}</strong> <span class="pill">${n.category || 'Notice'}</span>
+            <div class="meta">${n.body}</div>
+          </div>
+        `).join('');
+      } catch (err) {
+        out.textContent = err.message;
+      }
+    }
+
+    function syncAdminUI(admin) {
+      document.getElementById('loginBox').classList.toggle('hide', !!token);
+      document.getElementById('panelBox').classList.toggle('hide', !token);
+      if (admin) document.getElementById('adminInfo').textContent = `${admin.name} (${admin.role})`;
+    }
+
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('loginMsg');
+      showMsg(msg, 'Login ho raha hai...', '');
+      try {
+        const d = await apiPost({
+          action: 'adminLogin',
+          email: document.getElementById('admEmail').value,
+          password: document.getElementById('admPass').value
+        });
+        if (!d.ok) return showMsg(msg, d.error || 'Login failed', 'err');
+        token = d.token;
+        sessionStorage.setItem('eza_token', token);
+        msg.className = 'msg hide';
+        syncAdminUI(d.admin);
+        loadAdmissions('Pending');
+      } catch (err) {
+        showMsg(msg, err.message, 'err');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      token = '';
+      sessionStorage.removeItem('eza_token');
+      document.getElementById('adminOut').innerHTML = '';
+      syncAdminUI(null);
+    });
+
+    async function loadAdmissions(status) {
+      const out = document.getElementById('adminOut');
+      out.textContent = 'Loading...';
+      const d = await apiPost({ action: 'listAdmissions', token, status });
+      if (!d.ok) {
+        out.textContent = d.error || 'Error';
         return;
       }
-      openWA('ER ZAFAR ALI ACADEMY — Online Admission & Status: ' + url);
+      if (!d.admissions.length) {
+        out.textContent = 'Koi record nahi hai.';
+        return;
+      }
+      out.innerHTML = d.admissions.map((a) => `
+        <div class="item">
+          <strong>${a.studentName}</strong> (${a.applicationNo}) <span class="pill">${a.status}</span>
+          <div class="meta">Father: ${a.fatherName} · ${a.className} · ${a.medium} · ${a.mobile} · ${a.district}</div>
+          ${a.rollNo ? `<div class="meta">Roll No: <strong>${a.rollNo}</strong></div>` : ''}
+          ${a.status === 'Pending' ? `
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="btn ok" onclick="reviewApp('${a.applicationNo}','Approved')">Approve</button>
+              <button class="btn bad" onclick="reviewApp('${a.applicationNo}','Rejected')">Reject</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
     }
 
-    async function checkStatus() {
-      const roll = document.getElementById('roll').value.trim();
-      const out = document.getElementById('out');
-      if (!roll) { out.textContent = 'Roll number daalein.'; return; }
-      out.textContent = 'Check ho raha hai...';
-      try {
-        const res = await fetch(API + '?roll=' + encodeURIComponent(roll));
-        const d = await res.json();
-        if (!d.found) { out.textContent = d.message || 'Record nahi mila.'; return; }
-        out.innerHTML =
-          '<b>Naam:</b> ' + d.name + '<br>' +
-          '<b>Class:</b> ' + d.studentClass + ' (' + d.batch + ')<br>' +
-          '<b>Status:</b> ' + d.status +
-          (d.bookLink ? '<br><a href="' + d.bookLink + '" target="_blank" rel="noopener">Books kholein</a>' : '');
-      } catch (e) {
-        out.textContent = 'Abhi status load nahi hua. Niche WhatsApp button se poochh sakte hain.';
+    window.reviewApp = async function(applicationNo, decision) {
+      const d = await apiPost({ action: 'reviewAdmission', token, applicationNo, decision });
+      if (!d.ok) return alert(d.error || 'Failed');
+      loadAdmissions('Pending');
+    };
+
+    async function loadStudents() {
+      const out = document.getElementById('adminOut');
+      out.textContent = 'Loading...';
+      const d = await apiPost({ action: 'listStudents', token });
+      if (!d.ok) {
+        out.textContent = d.error || 'Error';
+        return;
       }
+      if (!d.students.length) {
+        out.textContent = 'Abhi koi student nahi hai.';
+        return;
+      }
+      out.innerHTML = d.students.map((s) => `
+        <div class="item">
+          <strong>${s.studentName}</strong> · ${s.rollNo} <span class="pill">${s.status}</span>
+          <div class="meta">Father: ${s.fatherName} · ${s.className} (${s.section}) · ${s.mobile} · ${s.district}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('loadPendingBtn').addEventListener('click', () => loadAdmissions('Pending'));
+    document.getElementById('loadAllAdmBtn').addEventListener('click', () => loadAdmissions(''));
+    document.getElementById('loadStudentsBtn').addEventListener('click', loadStudents);
+
+    loadMeta();
+    if (token) {
+      syncAdminUI({ name: 'Admin', role: 'Owner' });
+      loadAdmissions('Pending');
     }
   </script>
 </body>
