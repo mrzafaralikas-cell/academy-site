@@ -588,7 +588,11 @@
         };
         const data = await apiPost(payload);
         if (!data.ok) return showMsg(msg, data.error || 'Submit failed', 'err');
-        drawDigitalId({
+        if (photoData && data.applicationNo) {
+  await apiPost({ action: 'attachPhoto', applicationNo: data.applicationNo, photoDataUrl: photoData, photoName: (file && file.name) || '' });
+    }
+                                     
+        drawDigitalId(
           applicationNo: data.applicationNo,
           studentName: payload.studentName,
           fatherName: payload.fatherName,
