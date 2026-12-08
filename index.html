@@ -594,7 +594,7 @@
   await apiPost({ action: 'attachPhoto', applicationNo: data.applicationNo, photoDataUrl: photoData, photoName: (file && file.name) || '' });
     }
                                      
-        drawDigitalId(
+        drawDigitalId({
           applicationNo: data.applicationNo,
           studentName: payload.studentName,
           fatherName: payload.fatherName,
