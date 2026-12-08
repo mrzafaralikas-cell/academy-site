@@ -720,10 +720,25 @@
         const pill = document.createElement('span');
         pill.className = 'pill';
         pill.textContent = a.status;
+                const photoSrc = a.photoData || a.photoDataUrl || a.photoUrl || '';
+        if (photoSrc) {
+          const img = document.createElement('img');
+          img.src = photoSrc;
+          img.alt = a.studentName;
+          img.style.cssText = 'width:72px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #dce3ec;display:block;margin:8px 0';
+          item.appendChild(img);
+        }
         const meta = document.createElement('div');
         meta.className = 'meta';
-        meta.textContent = 'Father: ' + a.fatherName + ' · ' + formatClassLabel(a.className) + ' · ' + a.medium + ' · ' + a.mobile + ' · ' + a.district;
-        item.append(strong, ' (' + a.applicationNo + ') ', pill, meta);
+        meta.textContent = 'Father: ' + a.fatherName + ' · Mother: ' + (a.motherName || '-') + ' · DOB: ' + (a.dob || '-');
+        const meta2 = document.createElement('div');
+        meta2.className = 'meta';
+        meta2.textContent = formatClassLabel(a.className) + ' · ' + a.medium + ' · Batch: ' + (a.batch || '-') + ' · Mobile: ' + a.mobile + ' · Email: ' + (a.email || '-');
+        const meta3 = document.createElement('div');
+        meta3.className = 'meta';
+        meta3.textContent = (a.address || '-') + ', ' + (a.district || '-') + ' - ' + (a.pinCode || '-');
+        item.append(strong, ' (' + a.applicationNo + ') ', pill, meta, meta2, meta3);
+    
         if (a.rollNo) {
           const r = document.createElement('div');
           r.className = 'meta';
