@@ -367,6 +367,8 @@
     <a href="mailto:mr.zafarali.kas@gmail.com">mr.zafarali.kas@gmail.com</a>
   </footer>
   <script>
+    window.onerror = (m, s, l) => alert(m + ' | line ' + l);
+    
     const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
     let token = sessionStorage.getItem('eza_token') || '';
     let photoData = '';
