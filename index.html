@@ -523,12 +523,12 @@
       img.src = info.photoData;
     }
 
-    document.getElementById('photoInput').addEventListener('change', async (e) => {
+    document.getElementById('photoInput')?.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       photoData = file ? await compressPhoto(file) : '';
     });
 
-    document.getElementById('dlIdBtn').addEventListener('click', () => {
+    document.getElementById('dlIdBtn')?.addEventListener('click', () => {
       const a = document.createElement('a');
       a.download = 'EZA-Digital-ID.png';
       a.href = document.getElementById('idCanvas').toDataURL('image/png');
