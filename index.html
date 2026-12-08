@@ -469,15 +469,18 @@
       ctx.strokeRect(26, 120, 146, 182);
 
       const finish = () => {
-        ctx.fillStyle = '#14213d';
-        ctx.font = 'bold 23px system-ui,sans-serif';
-        ctx.fillText(info.studentName, 194, 146);
-        ctx.font = '17px system-ui,sans-serif';
-        ctx.fillText('App No: ' + info.applicationNo, 194, 180);
-        ctx.fillText('Father: ' + info.fatherName, 194, 210);
-        ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium, 194, 240);
-        ctx.fillText('Batch: ' + info.batch + ' · DOB: ' + info.dob, 194, 270);
-        ctx.fillText('Mobile: ' + info.mobile, 194, 300);
+    ctx.fillStyle = '#14213d';
+    ctx.font = 'bold 22px system-ui,sans-serif';
+    ctx.fillText(info.studentName, 194, 146);
+    ctx.font = '16px system-ui,sans-serif';
+    ctx.fillText('App No: ' + info.applicationNo, 194, 174);
+    ctx.fillText('Father: ' + info.fatherName, 194, 198);
+    ctx.fillText('Mother: ' + (info.motherName || '-'), 194, 222);
+    ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium, 194, 246);
+    ctx.fillText('Batch: ' + info.batch + ' · DOB: ' + info.dob, 194, 270);
+    ctx.fillText('Mobile: ' + info.mobile, 194, 294);
+    ctx.fillText('Email: ' + (info.email || '-'), 194, 318);
+        
 
         ctx.fillStyle = '#5c677d';
         ctx.font = '14px system-ui,sans-serif';
@@ -598,6 +601,9 @@
           applicationNo: data.applicationNo,
           studentName: payload.studentName,
           fatherName: payload.fatherName,
+             motherName: payload.motherName,
+   email: payload.email,
+          
           className: payload.className,
           medium: payload.medium,
           batch: payload.batch,
