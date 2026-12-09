@@ -340,12 +340,18 @@
     <section id="tab-admin" class="card hide">
       <div id="loginBox">
         <label for="admEmail">Admin Email</label>
-        <input id="admEmail" type="email" value="mr.zafarali.kas@gmail.com" />
-        <label for="admPass">Password</label>
-        <input id="admPass" type="password" />
-        <button class="btn" id="loginBtn" type="button">Login</button>
+        <input id="admEmail" type="email" value="er.zafarali.kas@gmail.com" readonly />
+        <button class="btn" id="sendOtpBtn" type="button">Send OTP</button>
+
+        <div id="otpSection" class="hide" style="margin-top:12px;">
+          <label for="admOtp">Enter 6-Digit OTP</label>
+          <input id="admOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP dalein" />
+          <button class="btn" id="loginBtn" type="button">Verify & Login</button>
+        </div>
+
         <div id="loginMsg" class="msg hide"></div>
       </div>
+      
 
       <div id="panelBox" class="hide">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -673,16 +679,34 @@
       if (admin) document.getElementById('adminInfo').textContent = admin.name + ' (' + admin.role + ')';
     }
 
+        document.getElementById('sendOtpBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('loginMsg');
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true;
+      showMsg(msg, 'OTP bheja ja raha hai...', '');
+      try {
+        const d = await apiPost({ action: 'sendAdminOtp' });
+        btn.disabled = false;
+        if (!d.success && !d.ok) return showMsg(msg, d.error || d.message || 'OTP nahi bheja ja saka', 'err');
+        document.getElementById('otpSection').classList.remove('hide');
+        showMsg(msg, d.message || 'OTP aapki Email ID par bhej diya gaya hai!', 'ok');
+      } catch (err) {
+        btn.disabled = false;
+        showMsg(msg, err.message, 'err');
+      }
+    });
+
     document.getElementById('loginBtn').addEventListener('click', async () => {
       const msg = document.getElementById('loginMsg');
-      showMsg(msg, 'Login ho raha hai...', '');
+      const otp = document.getElementById('admOtp').value.trim();
+      if (!otp) return showMsg(msg, 'Pehle 6-digit OTP dalein', 'err');
+      showMsg(msg, 'OTP verify ho raha hai...', '');
       try {
         const d = await apiPost({
-          action: 'adminLogin',
-          email: document.getElementById('admEmail').value,
-          password: document.getElementById('admPass').value
+          action: 'verifyAdminOtp',
+          otp: otp
         });
-        if (!d.ok) return showMsg(msg, d.error || 'Login failed', 'err');
+        if (!d.ok) return showMsg(msg, d.error || 'Galat OTP', 'err');
         token = d.token;
         sessionStorage.setItem('eza_token', token);
         msg.className = 'msg hide';
@@ -692,7 +716,7 @@
         showMsg(msg, err.message, 'err');
       }
     });
-
+    
     document.getElementById('logoutBtn').addEventListener('click', () => {
       token = '';
       sessionStorage.removeItem('eza_token');
