@@ -165,7 +165,7 @@
       <button class="active" data-tab="admission">Admission</button>
       <button data-tab="status">Status</button>
       <button data-tab="notices">Notices</button>
-      <button data-tab="admin">Admin</button>
+      <button data-tab="admin">Admin Login</button>
     </nav>
 
     <section id="tab-admission" class="card">
@@ -340,7 +340,9 @@
     <section id="tab-admin" class="card hide">
       <div id="loginBox">
         <label for="admEmail">Admin Email</label>
-        <input id="admEmail" type="email" value="er.zafarali.kas@gmail.com" readonly />
+        <input id="admEmail" type="email" placeholder="Apni Admin Email ID dalein" />
+        <label for="admPass">Password</label>
+        <input id="admPass" type="password" placeholder="Apna Password dalein" />
         <button class="btn" id="sendOtpBtn" type="button">Send OTP</button>
 
         <div id="otpSection" class="hide" style="margin-top:12px;">
@@ -679,15 +681,26 @@
       if (admin) document.getElementById('adminInfo').textContent = admin.name + ' (' + admin.role + ')';
     }
 
-        document.getElementById('sendOtpBtn').addEventListener('click', async () => {
+            document.getElementById('sendOtpBtn').addEventListener('click', async () => {
       const msg = document.getElementById('loginMsg');
       const btn = document.getElementById('sendOtpBtn');
+      const email = document.getElementById('admEmail').value.trim();
+      const password = document.getElementById('admPass').value;
+
+      if (!email || !password) {
+        return showMsg(msg, 'Pehle Email ID aur Password dono dalein', 'err');
+      }
+
       btn.disabled = true;
-      showMsg(msg, 'OTP bheja ja raha hai...', '');
+      showMsg(msg, 'Email aur Password check ho raha hai...', '');
       try {
-        const d = await apiPost({ action: 'sendAdminOtp' });
+        const d = await apiPost({
+          action: 'sendAdminOtp',
+          email: email,
+          password: password
+        });
         btn.disabled = false;
-        if (!d.success && !d.ok) return showMsg(msg, d.error || d.message || 'OTP nahi bheja ja saka', 'err');
+        if (!d.ok) return showMsg(msg, d.error || 'Email ya Password galat hai', 'err');
         document.getElementById('otpSection').classList.remove('hide');
         showMsg(msg, d.message || 'OTP aapki Email ID par bhej diya gaya hai!', 'ok');
       } catch (err) {
@@ -695,6 +708,7 @@
         showMsg(msg, err.message, 'err');
       }
     });
+    
 
     document.getElementById('loginBtn').addEventListener('click', async () => {
       const msg = document.getElementById('loginMsg');
