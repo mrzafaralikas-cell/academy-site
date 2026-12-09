@@ -1,60 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Er Zafar Ali Academy — Session 2026-27</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Er Zafar Ali Academy — Student Portal</title>
   <style>
     :root {
-      --navy-dark: #03102e;
-      --navy: #061b49;
-      --navy-mid: #0b2d75;
+      --navy-dark: #061b49;
+      --navy: #0a2463;
+      --navy-mid: #103783;
       --gold: #f4b400;
       --gold-light: #ffd54f;
-      --gold-soft: #fff8e1;
-      --bg: #eef2f7;
-      --card: #ffffff;
-      --ink: #0f1e3d;
-      --muted: #5a6882;
-      --line: #cbd5e1;
-      --ok: #15803d;
+      --gold-soft: #fef9c3;
+      --ok: #16a34a;
       --bad: #dc2626;
+      --muted: #5c677d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: #14213d;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
     header {
-      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 52%, var(--navy-mid) 100%);
-      color: #fff;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      color: #ffffff;
       position: relative;
       overflow: hidden;
-      border-top: 3px solid var(--gold);
-    }
-    header::before {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -30px;
-      width: 340px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(244, 180, 0, 0.16) 0%, rgba(244, 180, 0, 0) 70%);
-      pointer-events: none;
-    }
-    .campus-art {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 260px;
-      height: 100%;
-      opacity: 0.16;
-      pointer-events: none;
     }
     .hero {
       max-width: 920px;
@@ -141,102 +119,107 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
+      transition: 0.2s;
     }
+    .tabs button svg { width: 17px; height: 17px; flex-shrink: 0; }
     .tabs button.active {
       background: linear-gradient(180deg, #ffd54f 0%, #f4b400 100%);
       color: var(--navy-dark);
       box-shadow: 0 3px 10px rgba(244, 180, 0, 0.35);
     }
-    .tabs button svg { width: 17px; height: 17px; flex-shrink: 0; }
-        main.wrap {
-      max-width: 920px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 14px 16px;
-      flex: 1;
+    @media (max-width: 560px) {
+      .tabs button { font-size: 12px; padding: 9px 4px; gap: 4px; }
+      .tabs button svg { width: 14px; height: 14px; }
     }
+    .wrap { max-width: 920px; width: 100%; margin: 18px auto; padding: 0 14px; flex: 1; }
     .card {
       background: var(--card);
-      border: 1px solid #dce4f0;
       border-radius: 18px;
-      padding: 0 22px 24px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(6, 27, 73, 0.08);
-      overflow: hidden;
+      padding: 0 20px 22px;
+      box-shadow: 0 8px 26px rgba(6, 27, 73, 0.08);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
     }
-    .card.pad-top { padding-top: 22px; }
+    .card.pad-top { padding-top: 20px; }
+    .hide { display: none !important; }
     .form-banner-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin: 0 -22px 20px;
-      padding: 0 16px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .banner-line { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); max-width: 140px; }
+    .banner-line { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
     .banner-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
     .form-banner {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
       color: #fff;
-      padding: 12px 28px 14px;
-      border-radius: 0 0 22px 22px;
-      border-bottom: 3px solid var(--gold);
-      border-left: 2px solid var(--gold);
-      border-right: 2px solid var(--gold);
-      display: inline-flex;
+      padding: 10px 20px;
+      border-radius: 0 0 16px 16px;
+      border: 2px solid var(--gold);
+      border-top: 0;
+      display: flex;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 6px 16px rgba(6, 27, 73, 0.22);
+      box-shadow: 0 4px 14px rgba(6, 27, 73, 0.22);
     }
-    .form-banner-icon { width: 38px; height: 38px; color: var(--gold); flex-shrink: 0; }
-    .form-banner h2 { margin: 0; font-size: clamp(18px, 4vw, 23px); font-weight: 800; letter-spacing: 0.3px; line-height: 1.15; }
-    .form-banner p { margin: 3px 0 0; font-size: 12.5px; color: #dbeafe; }
-    .hide { display: none !important; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin-bottom: 14px; }
+    .form-banner-icon { width: 32px; height: 32px; color: var(--gold); flex-shrink: 0; }
+    .form-banner h2 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+    .form-banner p { margin: 2px 0 0; font-size: 12px; color: #dbeafe; }
+    .sec-divider {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #f8fafc;
+      border-left: 4px solid var(--gold);
+      padding: 6px 10px;
+      margin: 16px 0 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 10px; } }
     .field-group { display: flex; flex-direction: column; }
-    label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin: 0 0 5px 2px; }
-    label .req { color: #dc2626; }
+    label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .req { color: var(--bad); }
     .input-box { position: relative; display: flex; align-items: center; }
     .input-icon {
       position: absolute;
-      left: 12px;
-      width: 18px;
-      height: 18px;
+      left: 11px;
       color: var(--navy-mid);
-      pointer-events: none;
       display: flex;
       align-items: center;
-      justify-content: center;
+      pointer-events: none;
     }
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px 11px 38px;
-      border: 1.5px solid var(--line);
-      border-radius: 11px;
-      font-size: 14.5px;
+      padding: 10px 12px 10px 36px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
       font-family: inherit;
-      background: #f8fafc;
-      color: var(--ink);
+      background: #fff;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
-      background: #ffffff;
       border-color: var(--navy-mid);
-      box-shadow: 0 0 0 3px rgba(11, 45, 117, 0.12);
+      box-shadow: 0 0 0 3px rgba(16, 55, 131, 0.12);
     }
-    input[type="file"] { padding: 8px 10px 8px 38px; font-size: 13.5px; cursor: pointer; }
+    .plain-input { padding: 9px 12px; }
     .btn-submit {
-      margin-top: 10px;
+      margin-top: 16px;
       width: 100%;
-      padding: 14px 20px;
+      padding: 13px 18px;
       border: 2px solid var(--gold);
       border-radius: 999px;
       background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
-      color: #ffffff;
+      color: #fff;
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: 0.4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -256,9 +239,11 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .btn:disabled, .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.ok { background: var(--ok); border-color: var(--ok); width: auto; padding: 7px 14px; font-size: 13px; margin-top: 0; }
     .btn.bad { background: var(--bad); border-color: var(--bad); width: auto; padding: 7px 14px; font-size: 13px; margin-top: 0; }
     .btn.ghost { background: #eef2f7; border-color: #cbd5e1; color: var(--navy); width: auto; padding: 8px 13px; font-size: 13px; margin-top: 4px; }
+    .btn.ghost.active-sub { background: var(--navy); color: #fff; border-color: var(--gold); }
     .msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: #eff6ff; border-left: 4px solid var(--navy-mid); font-size: 14px; font-weight: 600; }
     .msg.err { background: #fef2f2; border-left-color: var(--bad); color: #991b1b; }
     .msg.ok { background: #f0fdf4; border-left-color: var(--ok); color: #166534; }
@@ -268,6 +253,8 @@
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--gold-soft); color: var(--navy); border: 1px solid var(--gold); }
     .id-box { margin-top: 16px; padding: 14px; border: 1.5px dashed var(--gold); border-radius: 14px; background: #f8fafc; text-align: center; }
     .id-box canvas { width: 100%; max-width: 380px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(6, 27, 73, 0.6); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 999; }
+    .modal-card { background: #fff; border-radius: 16px; border: 2px solid var(--gold); width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 18px; }
     .social-section { max-width: 920px; width: 100%; margin: 4px auto 18px; padding: 0 14px; text-align: center; }
     .social-heading { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
     .social-heading span { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: 0.3px; }
@@ -287,50 +274,17 @@
     .footer-motto svg { width: 30px; height: 30px; color: var(--gold); flex-shrink: 0; }
     .footer-bottom { max-width: 920px; margin: 14px auto 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); text-align: center; font-size: 12.5px; color: #cbd5e1; }
     .footer-bottom a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
-    @media (max-width: 640px) {
-      .hero-top { gap: 12px; }
-      .crest { width: 62px; height: 62px; flex: 0 0 62px; }
-      .tabs { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-      .row { grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
-      .card { padding: 0 14px 20px; border-radius: 14px; }
-      .form-banner-wrap { margin: 0 -14px 16px; }
-      .banner-line { display: none; }
-      .form-banner { width: 100%; justify-content: center; border-radius: 0 0 16px 16px; padding: 10px 16px 12px; }
-      .footer-inner { flex-direction: column; text-align: center; }
-      .footer-brand { flex-direction: column; }
-      .footer-divider { width: 80px; height: 1.5px; }
-    }
   </style>
 </head>
 <body>
 
   <!-- ===== HEADER ===== -->
   <header>
-    <svg class="campus-art" viewBox="0 0 300 160" fill="none" aria-hidden="true">
-      <path d="M40 160 C80 70, 170 20, 300 10 L300 160 Z" fill="#f4b400" />
-      <rect x="110" y="65" width="170" height="95" fill="#ffffff" />
-      <polygon points="100,65 195,30 290,65" fill="#ffffff" />
-      <rect x="130" y="85" width="22" height="28" fill="#061b49" />
-      <rect x="165" y="85" width="22" height="28" fill="#061b49" />
-      <rect x="200" y="85" width="22" height="28" fill="#061b49" />
-      <rect x="235" y="85" width="22" height="28" fill="#061b49" />
-    </svg>
-
     <div class="hero">
       <div class="hero-top">
-        <!-- EZA Royal Golden Crest Logo -->
-        <svg class="crest" viewBox="0 0 100 100" role="img" aria-label="Er Zafar Ali Academy Emblem">
+        <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
           <path d="M24 80 C10 66, 9 42, 22 24" stroke="#f4b400" stroke-width="4" stroke-linecap="round" fill="none" />
           <path d="M76 80 C90 66, 91 42, 78 24" stroke="#f4b400" stroke-width="4" stroke-linecap="round" fill="none" />
-          <circle cx="15" cy="54" r="3.5" fill="#ffd54f" />
-          <circle cx="17" cy="40" r="3.5" fill="#f4b400" />
-          <circle cx="18" cy="67" r="3.5" fill="#ffd54f" />
-          <circle cx="85" cy="54" r="3.5" fill="#ffd54f" />
-          <circle cx="83" cy="40" r="3.5" fill="#f4b400" />
-          <circle cx="82" cy="67" r="3.5" fill="#ffd54f" />
-          <polygon points="50,5 52,11 58,11 53,14 55,20 50,16 45,20 47,14 42,11 48,11" fill="#ffd54f" />
-          <circle cx="37" cy="14" r="2.2" fill="#f4b400" />
-          <circle cx="63" cy="14" r="2.2" fill="#f4b400" />
           <path d="M28 24 H72 V54 C72 72, 50 86, 50 86 C50 86, 28 72, 28 54 Z" fill="#061b49" stroke="#f4b400" stroke-width="3.5" />
           <path d="M35 35 Q42.5 32 50 36 Q57.5 32 65 35 V47 Q57.5 44 50 48 Q42.5 44 35 47 Z" fill="#ffffff" />
           <line x1="50" y1="36" x2="50" y2="48" stroke="#061b49" stroke-width="1.5" />
@@ -340,7 +294,7 @@
 
         <div class="hero-text">
           <h1 id="academyTitle">ER ZAFAR ALI <span>ACADEMY</span></h1>
-          <p id="academySub">Session 2026-27 · Nursery – Class 12, Bihar &nbsp;|&nbsp; Free Education for All</p>
+          <p id="academySub">Session 2026-27 &middot; Nursery &ndash; Class 12, Bihar &nbsp;|&nbsp; Free Education for All</p>
           <div class="motto-row">
             <span class="motto-line"></span>
             <span class="motto-pill">Learn &bull; Grow &bull; Achieve</span>
@@ -386,8 +340,7 @@
 
   <!-- ===== MAIN CONTENT ===== -->
   <main class="wrap">
-
-    <!-- TAB 1: ADMISSION FORM -->
+        <!-- TAB 1: ADMISSION FORM -->
     <section id="tab-admission" class="card">
       <div class="form-banner-wrap">
         <span class="banner-line"></span>
@@ -404,13 +357,13 @@
       </div>
 
       <form id="admForm">
+        <div class="sec-divider">1. Student &amp; Family Details</div>
+
         <div class="row">
           <div class="field-group">
             <label for="studentName">Student Name <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
               <input id="studentName" placeholder="Enter Student Full Name" required />
             </div>
           </div>
@@ -418,9 +371,7 @@
           <div class="field-group">
             <label for="fatherName">Father Name <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
               <input id="fatherName" placeholder="Enter Father's Name" required />
             </div>
           </div>
@@ -430,31 +381,78 @@
           <div class="field-group">
             <label for="motherName">Mother Name <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
               <input id="motherName" placeholder="Enter Mother's Name" required />
             </div>
           </div>
 
           <div class="field-group">
-            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <label for="guardianName">Guardian Name (अभिभावक का नाम)</label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
-              </span>
-              <input id="dob" type="date" required />
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+              <input id="guardianName" placeholder="Enter Guardian Name (Optional)" />
             </div>
           </div>
         </div>
 
         <div class="row">
           <div class="field-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/></svg></span>
+              <input id="dob" type="date" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="gender">Gender (लिंग) <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+              <select id="gender" required>
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field-group">
+            <label for="category">Category (वर्ग) <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <select id="category" required>
+                <option value="">-- Select Category --</option>
+                <option value="General">General</option>
+                <option value="OBC">OBC</option>
+                <option value="EBC">EBC</option>
+                <option value="SC">SC</option>
+                <option value="ST">ST</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="academicSession">Academic Session <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></span>
+              <select id="academicSession" required>
+                <option value="2026-27" selected>2026-27</option>
+                <option value="2027-28">2027-28</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-divider">2. Academic &amp; Previous School Details</div>
+
+        <div class="row">
+          <div class="field-group">
             <label for="className">Class <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg></span>
               <select id="className" required>
                 <option value="">-- Select Class --</option>
                 <option value="Nursery">Nursery</option>
@@ -479,9 +477,7 @@
           <div class="field-group">
             <label for="medium">Medium <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04z"/></svg></span>
               <select id="medium" required>
                 <option value="">-- Select Medium --</option>
                 <option value="Hindi">Hindi</option>
@@ -496,9 +492,7 @@
           <div class="field-group">
             <label for="batch">Batch <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg></span>
               <select id="batch" required>
                 <option value="">-- Select Batch --</option>
                 <option value="Morning">Morning</option>
@@ -509,22 +503,49 @@
           </div>
 
           <div class="field-group">
+            <label for="previousClass">Previous Class (पिछली कक्षा)</label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>
+              <input id="previousClass" placeholder="e.g. 9th / 10th (Optional)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="previousSchool">Previous School Name (पिछला विद्यालय)</label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></span>
+              <input id="previousSchool" placeholder="Enter Previous School Name (Optional)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-divider">3. Contact, Photo &amp; Full Address</div>
+
+        <div class="row">
+          <div class="field-group">
             <label for="mobile">Mobile (10 digits) <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></span>
               <input id="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit Mobile Number" required />
             </div>
           </div>
-  </div>
-                          <div class="row">
+
           <div class="field-group">
-            <label for="email">Email ID <span class="req">*</span></label>
+            <label for="altMobile">Alternate Mobile (वैकल्पिक मोबाइल)</label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></span>
+              <input id="altMobile" inputmode="numeric" maxlength="10" placeholder="Alternate 10-digit Number (Optional)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field-group">
+            <label for="email">Email ID (PDF ID Card हेतु) <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
               <input id="email" type="email" placeholder="example@gmail.com" required />
             </div>
           </div>
@@ -532,9 +553,7 @@
           <div class="field-group">
             <label for="photoInput">Student Photo <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></span>
               <input id="photoInput" type="file" accept="image/*" required />
             </div>
           </div>
@@ -544,19 +563,14 @@
           <div class="field-group">
             <label for="village">Village / Town (गाँव / शहर) <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg></span>
               <input id="village" placeholder="Enter Village or Town" required />
             </div>
           </div>
-
           <div class="field-group">
             <label for="postOffice">Post Office (डाकघर) <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
               <input id="postOffice" placeholder="Enter Post Office" required />
             </div>
           </div>
@@ -566,9 +580,7 @@
           <div class="field-group">
             <label for="policeStation">Police Station (थाना) <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></span>
               <input id="policeStation" placeholder="Enter Police Station" required />
             </div>
           </div>
@@ -576,9 +588,7 @@
           <div class="field-group">
             <label for="block">Block (प्रखंड) <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
               <input id="block" placeholder="Enter Block Name" required />
             </div>
           </div>
@@ -588,9 +598,7 @@
           <div class="field-group">
             <label for="district">District <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg></span>
               <select id="district" required>
                 <option value="">-- Select District --</option>
                 <option value="Araria">Araria</option>
@@ -636,17 +644,33 @@
           </div>
 
           <div class="field-group">
+            <label for="state">State (राज्य) <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg></span>
+              <input id="state" value="Bihar" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field-group">
+            <label for="fullAddress">Full Address / Landmark (पूरा पता) <span class="req">*</span></label>
+            <div class="input-box">
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
+              <input id="fullAddress" placeholder="Ward No, Tola, Landmark" required />
+            </div>
+          </div>
+
+          <div class="field-group">
             <label for="pinCode">PIN Code (पिन कोड) <span class="req">*</span></label>
             <div class="input-box">
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
-              </span>
+              <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg></span>
               <input id="pinCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN Code" required />
             </div>
           </div>
         </div>
 
-        <button class="btn-submit" type="submit">
+        <button class="btn-submit" id="admSubmitBtn" type="submit">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           Submit Admission
         </button>
@@ -659,18 +683,30 @@
           <button class="btn ghost" id="dlIdBtn" type="button">Download Digital ID Card</button>
         </div>
       </div>
-    </section>
-
-    <!-- TAB 2: STATUS -->
+                                         </section>
+                <!-- TAB 2: STATUS -->
     <section id="tab-status" class="card pad-top hide">
-      <label for="refInput">Application No ya Roll No</label>
-      <div class="input-box">
-        <span class="input-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        </span>
-        <input id="refInput" placeholder="APP-2026-001 ya EZA-2026-001" />
+      <div class="row">
+        <div class="field-group">
+          <label for="refInput">Application No ya Roll No <span class="req">*</span></label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            </span>
+            <input id="refInput" placeholder="APP-2026-001 ya EZA-2026-001" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="statusMobileInput">Registered Mobile (10 digits) <span class="req">*</span></label>
+          <div class="input-box">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+            </span>
+            <input id="statusMobileInput" inputmode="numeric" maxlength="10" placeholder="10-digit Mobile Number" />
+          </div>
+        </div>
       </div>
-      <button class="btn" id="statusBtn" type="button">Check Status</button>
+      <button class="btn" id="statusBtn" type="button">Verify &amp; Check Status</button>
       <div id="statusOut" class="msg hide"></div>
     </section>
 
@@ -718,9 +754,11 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <strong id="adminInfo" style="color:var(--navy);font-size:15px;">Admin</strong>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn ghost" id="loadPendingBtn" type="button">Pending</button>
+            <button class="btn ghost active-sub" id="loadPendingBtn" type="button">Pending</button>
             <button class="btn ghost" id="loadAllAdmBtn" type="button">All Admissions</button>
             <button class="btn ghost" id="loadStudentsBtn" type="button">Students</button>
+            <button class="btn ghost" id="manageNoticesBtn" type="button">Notices</button>
+            <button class="btn ghost" id="backupDriveBtn" type="button">Backup</button>
             <button class="btn ghost" id="logoutBtn" type="button">Logout</button>
           </div>
         </div>
@@ -729,7 +767,46 @@
     </section>
 
   </main>
-    <!-- ===== SOCIAL MEDIA SECTION ===== -->
+
+  <!-- EDIT RECORD MODAL -->
+  <div id="editModal" class="modal-bg hide">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="color:var(--navy);font-size:16px;">Edit Student Record</strong>
+        <button class="btn ghost" type="button" onclick="closeEditModal()">Close</button>
+      </div>
+      <input type="hidden" id="editAppNo" />
+      <div class="row">
+        <div><label>Student Name</label><input class="plain-input" id="editStudentName" /></div>
+        <div><label>Father Name</label><input class="plain-input" id="editFatherName" /></div>
+        <div><label>Mother Name</label><input class="plain-input" id="editMotherName" /></div>
+        <div><label>Guardian Name</label><input class="plain-input" id="editGuardianName" /></div>
+        <div><label>DOB</label><input class="plain-input" id="editDob" /></div>
+        <div><label>Gender</label><input class="plain-input" id="editGender" /></div>
+        <div><label>Category</label><input class="plain-input" id="editCategory" /></div>
+        <div><label>Class</label><input class="plain-input" id="editClassName" /></div>
+        <div><label>Section</label><input class="plain-input" id="editSection" /></div>
+        <div><label>Medium</label><input class="plain-input" id="editMedium" /></div>
+        <div><label>Batch</label><input class="plain-input" id="editBatch" /></div>
+        <div><label>Mobile</label><input class="plain-input" id="editMobile" maxlength="10" /></div>
+        <div><label>Alt Mobile</label><input class="plain-input" id="editAltMobile" maxlength="10" /></div>
+        <div><label>Email</label><input class="plain-input" id="editEmail" /></div>
+        <div><label>Village</label><input class="plain-input" id="editVillage" /></div>
+        <div><label>Post Office</label><input class="plain-input" id="editPostOffice" /></div>
+        <div><label>Police Station</label><input class="plain-input" id="editPoliceStation" /></div>
+        <div><label>Block</label><input class="plain-input" id="editBlock" /></div>
+        <div><label>District</label><input class="plain-input" id="editDistrict" /></div>
+        <div><label>PIN Code</label><input class="plain-input" id="editPinCode" maxlength="6" /></div>
+      </div>
+      <div><label>Full Address</label><input class="plain-input" id="editFullAddress" /></div>
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn ok" type="button" id="saveEditBtn" onclick="saveEditRecord()">Save Changes</button>
+        <button class="btn ghost" type="button" onclick="closeEditModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SOCIAL MEDIA SECTION ===== -->
   <div class="social-section">
     <div class="social-heading">
       <span class="social-line"></span>
@@ -737,27 +814,18 @@
       <span class="social-line right"></span>
     </div>
     <div class="social-icons">
-      <!-- WhatsApp -->
       <a href="https://wa.me/916206736230" target="_blank" rel="noopener" title="WhatsApp" style="background:#25D366;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
       </a>
-
-      <!-- Instagram -->
       <a href="https://www.instagram.com/er_zafar_7274?jplx=OHZ2ODBiM2FjN2s0" target="_blank" rel="noopener" title="Instagram" style="background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
       </a>
-
-      <!-- Facebook -->
       <a href="https://www.facebook.com/share/19b5uTiRcQ/" target="_blank" rel="noopener" title="Facebook" style="background:#1877F2;">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="#ffffff"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
       </a>
-
-      <!-- Telegram -->
       <a href="https://t.me/Mr_zafar_7274" target="_blank" rel="noopener" title="Telegram" style="background:#26A5E4;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M22 2L2 11l6.5 2.5L18 6l-7.5 9.5L17 19l5-17z"></path></svg>
       </a>
-
-      <!-- X (Twitter) -->
       <a href="https://x.com/rdxzafarali" target="_blank" rel="noopener" title="X (Twitter)" style="background:#000000;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
@@ -797,14 +865,12 @@
       <a href="mailto:mr.zafarali.kas@gmail.com">mr.zafarali.kas@gmail.com</a>
     </div>
   </footer>
-
-  <!-- ===== EXISTING JAVASCRIPT ===== -->
+    <!-- ===== JAVASCRIPT ===== -->
   <script>
-    window.onerror = (m, s, l) => alert(m + ' | line ' + l);
-
     const API_URL = 'https://script.google.com/macros/s/AKfycbzOsi-WtmfipOkW4x3_ASn8w5kKNt8WXc4ACPZHqDCmGR8p0e0kBjsFHckIB4D97jVR-w/exec';
     let token = sessionStorage.getItem('eza_token') || '';
     let photoData = '';
+    let recordsCache = {};
 
     function formatClassLabel(name) {
       const m = String(name || '').trim().match(/^(?:Class\s*)?(\d{1,2})(?:st|nd|rd|th)?$/i);
@@ -896,7 +962,7 @@
       ctx.fillText('ER ZAFAR ALI ACADEMY', 102, 46);
       ctx.fillStyle = '#e6eefc';
       ctx.font = '15px system-ui,sans-serif';
-      ctx.fillText('Provisional Digital ID Card · Session 2026-27', 102, 74);
+      ctx.fillText('Provisional Digital ID Card · Session ' + (info.academicSession || '2026-27'), 102, 74);
 
       ctx.strokeStyle = '#dce3ec';
       ctx.lineWidth = 2;
@@ -910,15 +976,15 @@
         ctx.fillText('App No: ' + info.applicationNo, 194, 174);
         ctx.fillText('Father: ' + info.fatherName, 194, 198);
         ctx.fillText('Mother: ' + (info.motherName || '-'), 194, 222);
-        ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium, 194, 246);
+        ctx.fillText('Class: ' + formatClassLabel(info.className) + ' · ' + info.medium + ' (' + (info.category || '-') + ')', 194, 246);
         ctx.fillText('Batch: ' + info.batch + ' · DOB: ' + info.dob, 194, 270);
         ctx.fillText('Mobile: ' + info.mobile, 194, 294);
         ctx.fillText('Email: ' + (info.email || '-'), 194, 318);
 
         ctx.fillStyle = '#5c677d';
-        ctx.font = '14px system-ui,sans-serif';
-        ctx.fillText(info.address + ', ' + info.district + ' - ' + info.pinCode, 26, 336);
-        ctx.fillText('Helpline: 6206736230 · mr.zafarali.kas@gmail.com', 26, 358);
+        ctx.font = '13.5px system-ui,sans-serif';
+        ctx.fillText(info.address + ', ' + info.district + ' - ' + info.pinCode, 26, 340);
+        ctx.fillText('Helpline: 6206736230 · mr.zafarali.kas@gmail.com', 26, 360);
 
         ctx.strokeStyle = '#dce3ec';
         ctx.lineWidth = 1;
@@ -960,7 +1026,8 @@
       img.onerror = finish;
       img.src = info.photoData;
     }
-        document.getElementById('photoInput')?.addEventListener('change', async (e) => {
+
+    document.getElementById('photoInput')?.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       photoData = file ? await compressPhoto(file) : '';
     });
@@ -998,6 +1065,8 @@
     document.getElementById('admForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const msg = document.getElementById('admMsg');
+      const submitBtn = document.getElementById('admSubmitBtn');
+      submitBtn.disabled = true;
       showMsg(msg, 'Submit ho raha hai...', '');
       try {
         const file = document.getElementById('photoInput').files[0];
@@ -1006,25 +1075,43 @@
         const postOffice = document.getElementById('postOffice').value.trim();
         const policeStation = document.getElementById('policeStation').value.trim();
         const block = document.getElementById('block').value.trim();
-        const address = 'Vill/Town: ' + village + ', PO: ' + postOffice + ', PS: ' + policeStation + ', Block: ' + block;
+        const fullAddress = document.getElementById('fullAddress').value.trim();
+        const address = [fullAddress, 'Vill/Town: ' + village, 'PO: ' + postOffice, 'PS: ' + policeStation, 'Block: ' + block].filter(Boolean).join(', ');
+
         const payload = {
           action: 'submitAdmission',
           studentName: document.getElementById('studentName').value.trim(),
           fatherName: document.getElementById('fatherName').value.trim(),
           motherName: document.getElementById('motherName').value.trim(),
+          guardianName: document.getElementById('guardianName').value.trim(),
           dob: document.getElementById('dob').value,
+          gender: document.getElementById('gender').value,
+          category: document.getElementById('category').value,
+          academicSession: document.getElementById('academicSession').value,
           className: document.getElementById('className').value,
           medium: document.getElementById('medium').value,
           batch: document.getElementById('batch').value,
+          previousSchool: document.getElementById('previousSchool').value.trim(),
+          previousClass: document.getElementById('previousClass').value.trim(),
           mobile: document.getElementById('mobile').value.trim(),
+          altMobile: document.getElementById('altMobile').value.trim(),
           email: document.getElementById('email').value.trim(),
-          address,
+          village,
+          postOffice,
+          policeStation,
+          block,
           district: document.getElementById('district').value,
+          state: document.getElementById('state').value.trim() || 'Bihar',
+          fullAddress,
+          address,
           pinCode: document.getElementById('pinCode').value.trim(),
           photoData
         };
+
         const data = await apiPost(payload);
+        submitBtn.disabled = false;
         if (!data.ok) return showMsg(msg, data.error || 'Submit failed', 'err');
+
         if (photoData && data.applicationNo) {
           await apiPost({ action: 'attachPhoto', applicationNo: data.applicationNo, photoDataUrl: photoData, photoName: (file && file.name) || '' });
         }
@@ -1038,6 +1125,8 @@
           className: payload.className,
           medium: payload.medium,
           batch: payload.batch,
+          category: payload.category,
+          academicSession: payload.academicSession,
           dob: payload.dob,
           mobile: payload.mobile,
           address: payload.address,
@@ -1047,21 +1136,22 @@
         });
         e.target.reset();
         photoData = '';
-        showMsg(msg, 'Application submit ho gaya. Application No: ' + data.applicationNo, 'ok');
+        showMsg(msg, 'Application submit ho gaya! Application No: ' + data.applicationNo + ' (Ise aur apna Mobile No note kar lein)', 'ok');
       } catch (err) {
+        submitBtn.disabled = false;
         showMsg(msg, err.message, 'err');
       }
     });
-
-    document.getElementById('statusBtn').addEventListener('click', async () => {
+        document.getElementById('statusBtn').addEventListener('click', async () => {
       const ref = document.getElementById('refInput').value.trim();
+      const mobile = document.getElementById('statusMobileInput').value.trim();
       const out = document.getElementById('statusOut');
       showMsg(out, 'Check ho raha hai...', '');
       try {
-        const d = await apiGet({ action: 'status', ref });
+        const d = await apiGet({ action: 'status', ref, mobile });
         if (!d.ok) return showMsg(out, d.error || 'Record nahi mila.', 'err');
         if (d.type === 'STUDENT') {
-          showMsg(out, d.studentName + ' · ' + formatClassLabel(d.className) + ' (' + d.section + ') · Roll No: ' + d.rollNo + ' · Status: ' + d.status, 'ok');
+          showMsg(out, d.studentName + ' (' + (d.fatherName || '') + ') · ' + formatClassLabel(d.className) + ' (' + d.section + ') · Roll No: ' + d.rollNo + ' · Status: ' + d.status, 'ok');
         } else {
           const extra = d.rollNo ? ' · Roll No: ' + d.rollNo : '';
           const reason = d.rejectReason ? ' · Karan: ' + d.rejectReason : '';
@@ -1098,6 +1188,12 @@
       }
     }
 
+    function setActiveSubBtn(id) {
+      ['loadPendingBtn', 'loadAllAdmBtn', 'loadStudentsBtn', 'manageNoticesBtn', 'backupDriveBtn'].forEach(b => {
+        document.getElementById(b)?.classList.toggle('active-sub', b === id);
+      });
+    }
+
     function syncAdminUI(admin) {
       document.getElementById('loginBox').classList.toggle('hide', !!token);
       document.getElementById('panelBox').classList.toggle('hide', !token);
@@ -1110,18 +1206,11 @@
       const email = document.getElementById('admEmail').value.trim();
       const password = document.getElementById('admPass').value;
 
-      if (!email || !password) {
-        return showMsg(msg, 'Pehle Email ID aur Password dono dalein', 'err');
-      }
-
+      if (!email || !password) return showMsg(msg, 'Pehle Email ID aur Password dono dalein', 'err');
       btn.disabled = true;
       showMsg(msg, 'Email aur Password check ho raha hai...', '');
       try {
-        const d = await apiPost({
-          action: 'sendAdminOtp',
-          email: email,
-          password: password
-        });
+        const d = await apiPost({ action: 'sendAdminOtp', email, password });
         btn.disabled = false;
         if (!d.ok) return showMsg(msg, d.error || 'Email ya Password galat hai', 'err');
         document.getElementById('otpSection').classList.remove('hide');
@@ -1138,10 +1227,7 @@
       if (!otp) return showMsg(msg, 'Pehle 6-digit OTP dalein', 'err');
       showMsg(msg, 'OTP verify ho raha hai...', '');
       try {
-        const d = await apiPost({
-          action: 'verifyAdminOtp',
-          otp: otp
-        });
+        const d = await apiPost({ action: 'verifyAdminOtp', otp });
         if (!d.ok) return showMsg(msg, d.error || 'Galat OTP', 'err');
         token = d.token;
         sessionStorage.setItem('eza_token', token);
@@ -1168,10 +1254,78 @@
       }
       const d = await apiPost({ action: 'reviewAdmission', token, applicationNo, decision, rejectReason });
       if (!d.ok) return alert(d.error || 'Failed');
+      if (decision === 'Approved' && d.rollNo) alert('Approved! Roll No: ' + d.rollNo + ' (PDF ID Card Email bhej diya gaya hai)');
       loadAdmissions('Pending');
     }
 
+    function openEditModal(appNo) {
+      const r = recordsCache[appNo];
+      if (!r) return;
+      document.getElementById('editAppNo').value = appNo;
+      document.getElementById('editStudentName').value = r.studentName || '';
+      document.getElementById('editFatherName').value = r.fatherName || '';
+      document.getElementById('editMotherName').value = r.motherName || '';
+      document.getElementById('editGuardianName').value = r.guardianName || '';
+      document.getElementById('editDob').value = r.dob || '';
+      document.getElementById('editGender').value = r.gender || '';
+      document.getElementById('editCategory').value = r.category || '';
+      document.getElementById('editClassName').value = r.className || '';
+      document.getElementById('editSection').value = r.section || 'A';
+      document.getElementById('editMedium').value = r.medium || '';
+      document.getElementById('editBatch').value = r.batch || '';
+      document.getElementById('editMobile').value = r.mobile || '';
+      document.getElementById('editAltMobile').value = r.altMobile || '';
+      document.getElementById('editEmail').value = r.email || '';
+      document.getElementById('editVillage').value = r.village || '';
+      document.getElementById('editPostOffice').value = r.postOffice || '';
+      document.getElementById('editPoliceStation').value = r.policeStation || '';
+      document.getElementById('editBlock').value = r.block || '';
+      document.getElementById('editDistrict').value = r.district || '';
+      document.getElementById('editPinCode').value = r.pinCode || '';
+      document.getElementById('editFullAddress').value = r.fullAddress || r.address || '';
+      document.getElementById('editModal').classList.remove('hide');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hide');
+    }
+
+    async function saveEditRecord() {
+      const btn = document.getElementById('saveEditBtn');
+      btn.disabled = true;
+      const applicationNo = document.getElementById('editAppNo').value;
+      const updates = {
+        studentName: document.getElementById('editStudentName').value,
+        fatherName: document.getElementById('editFatherName').value,
+        motherName: document.getElementById('editMotherName').value,
+        guardianName: document.getElementById('editGuardianName').value,
+        dob: document.getElementById('editDob').value,
+        gender: document.getElementById('editGender').value,
+        category: document.getElementById('editCategory').value,
+        className: document.getElementById('editClassName').value,
+        section: document.getElementById('editSection').value,
+        medium: document.getElementById('editMedium').value,
+        batch: document.getElementById('editBatch').value,
+        mobile: document.getElementById('editMobile').value,
+        altMobile: document.getElementById('editAltMobile').value,
+        email: document.getElementById('editEmail').value,
+        village: document.getElementById('editVillage').value,
+        postOffice: document.getElementById('editPostOffice').value,
+        policeStation: document.getElementById('editPoliceStation').value,
+        block: document.getElementById('editBlock').value,
+        district: document.getElementById('editDistrict').value,
+        pinCode: document.getElementById('editPinCode').value,
+        fullAddress: document.getElementById('editFullAddress').value
+      };
+      const d = await apiPost({ action: 'updateRecord', token, applicationNo, updates });
+      btn.disabled = false;
+      if (!d.ok) return alert(d.error || 'Update failed');
+      closeEditModal();
+      loadAdmissions('');
+    }
+
     async function loadAdmissions(status) {
+      setActiveSubBtn(status === 'Pending' ? 'loadPendingBtn' : 'loadAllAdmBtn');
       const out = document.getElementById('adminOut');
       out.textContent = 'Loading...';
       const d = await apiPost({ action: 'listAdmissions', token, status });
@@ -1179,6 +1333,7 @@
       if (!d.admissions.length) return (out.textContent = 'Koi record nahi hai.');
       out.innerHTML = '';
       d.admissions.forEach((a) => {
+        recordsCache[a.applicationNo] = a;
         const item = document.createElement('div');
         item.className = 'item';
         const strong = document.createElement('strong');
@@ -1196,13 +1351,13 @@
         }
         const meta = document.createElement('div');
         meta.className = 'meta';
-        meta.textContent = 'Father: ' + a.fatherName + ' · Mother: ' + (a.motherName || '-') + ' · DOB: ' + (a.dob || '-');
+        meta.textContent = 'Father: ' + a.fatherName + ' · Mother: ' + (a.motherName || '-') + ' · Gender: ' + (a.gender || '-') + ' · Cat: ' + (a.category || '-') + ' · DOB: ' + (a.dob || '-');
         const meta2 = document.createElement('div');
         meta2.className = 'meta';
-        meta2.textContent = formatClassLabel(a.className) + ' · ' + a.medium + ' · Batch: ' + (a.batch || '-') + ' · Mobile: ' + a.mobile + ' · Email: ' + (a.email || '-');
+        meta2.textContent = formatClassLabel(a.className) + ' · ' + a.medium + ' · Batch: ' + (a.batch || '-') + ' · Mobile: ' + a.mobile + (a.altMobile ? ' / ' + a.altMobile : '') + ' · Email: ' + (a.email || '-');
         const meta3 = document.createElement('div');
         meta3.className = 'meta';
-        meta3.textContent = (a.address || '-') + ', ' + (a.district || '-') + ' - ' + (a.pinCode || '-');
+        meta3.textContent = [a.fullAddress, a.village, a.postOffice, a.policeStation, a.block, a.district, a.state, a.pinCode].filter(Boolean).join(', ');
         item.append(strong, ' (' + a.applicationNo + ') ', pill, meta, meta2, meta3);
 
         if (a.rollNo) {
@@ -1217,9 +1372,9 @@
           rr.textContent = 'Karan: ' + a.rejectReason;
           item.appendChild(rr);
         }
+        const row = document.createElement('div');
+        row.style.cssText = 'margin-top:8px;display:flex;gap:8px;flex-wrap:wrap';
         if (a.status === 'Pending') {
-          const row = document.createElement('div');
-          row.style.cssText = 'margin-top:8px;display:flex;gap:8px';
           const okBtn = document.createElement('button');
           okBtn.type = 'button';
           okBtn.className = 'btn ok';
@@ -1231,13 +1386,21 @@
           badBtn.textContent = 'Reject';
           badBtn.addEventListener('click', () => reviewApp(a.applicationNo, 'Rejected'));
           row.append(okBtn, badBtn);
-          item.appendChild(row);
         }
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'btn ghost';
+        editBtn.style.marginTop = '0';
+        editBtn.textContent = 'Edit';
+        editBtn.addEventListener('click', () => openEditModal(a.applicationNo));
+        row.appendChild(editBtn);
+        item.appendChild(row);
         out.appendChild(item);
       });
     }
 
     async function loadStudents() {
+      setActiveSubBtn('loadStudentsBtn');
       const out = document.getElementById('adminOut');
       out.textContent = 'Loading...';
       const d = await apiPost({ action: 'listStudents', token });
@@ -1245,6 +1408,7 @@
       if (!d.students.length) return (out.textContent = 'Abhi koi student nahi hai.');
       out.innerHTML = '';
       d.students.forEach((s) => {
+        if (s.applicationNo) recordsCache[s.applicationNo] = s;
         const item = document.createElement('div');
         item.className = 'item';
         const strong = document.createElement('strong');
@@ -1256,13 +1420,88 @@
         meta.className = 'meta';
         meta.textContent = 'Father: ' + s.fatherName + ' · ' + formatClassLabel(s.className) + ' (' + s.section + ') · ' + s.mobile + ' · ' + s.district;
         item.append(strong, ' · ' + s.rollNo + ' ', pill, meta);
+        if (s.applicationNo) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn ghost';
+          editBtn.textContent = 'Edit Student';
+          editBtn.addEventListener('click', () => openEditModal(s.applicationNo));
+          item.appendChild(editBtn);
+        }
         out.appendChild(item);
       });
+    }
+
+    async function loadAdminNotices() {
+      setActiveSubBtn('manageNoticesBtn');
+      const out = document.getElementById('adminOut');
+      out.innerHTML = `
+        <div style="background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #cbd5e1;margin-bottom:14px;">
+          <strong style="color:var(--navy);">Naya Notice Post Karein</strong>
+          <div class="row" style="margin-top:8px;">
+            <input class="plain-input" id="notTitle" placeholder="Notice Title *" />
+            <select class="plain-input" id="notCat">
+              <option value="Notice">Notice</option>
+              <option value="Admission">Admission</option>
+              <option value="Exam">Exam</option>
+              <option value="Holiday">Holiday</option>
+            </select>
+          </div>
+          <textarea class="plain-input" id="notBody" rows="3" placeholder="Notice ka poora vivaran likhein..."></textarea>
+          <button class="btn ok" type="button" style="margin-top:8px;" onclick="publishNotice()">Publish Notice</button>
+        </div>
+        <div id="admNoticeItems">Loading notices...</div>
+      `;
+      const d = await apiGet({ action: 'notices' });
+      const list = document.getElementById('admNoticeItems');
+      if (!d.ok || !d.notices.length) {
+        list.textContent = 'Koi notice nahi hai.';
+        return;
+      }
+      list.innerHTML = '';
+      d.notices.forEach(n => {
+        const div = document.createElement('div');
+        div.className = 'item';
+        div.innerHTML = `<strong>${n.title}</strong> <span class="pill">${n.category}</span><div class="meta">${n.body}</div>`;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn bad';
+        del.style.marginTop = '6px';
+        del.textContent = 'Delete';
+        del.onclick = async () => {
+          if (!confirm('Is notice ko delete karein?')) return;
+          const r = await apiPost({ action: 'manageNotice', token, subAction: 'delete', noticeId: n.noticeId });
+          if (r.ok) loadAdminNotices();
+        };
+        div.appendChild(del);
+        list.appendChild(div);
+      });
+    }
+
+    async function publishNotice() {
+      const title = document.getElementById('notTitle').value.trim();
+      const category = document.getElementById('notCat').value;
+      const body = document.getElementById('notBody').value.trim();
+      if (!title || !body) return alert('Title aur vivaran dono bharein.');
+      const r = await apiPost({ action: 'manageNotice', token, subAction: 'add', title, category, body });
+      if (r.ok) loadAdminNotices();
+      else alert(r.error || 'Error');
+    }
+
+    async function runDriveBackup() {
+      setActiveSubBtn('backupDriveBtn');
+      const out = document.getElementById('adminOut');
+      out.innerHTML = '<div class="msg">Google Drive (EZA_Backups) mein backup banaya ja raha hai...</div>';
+      const r = await apiPost({ action: 'backupData', token });
+      if (r.ok) out.innerHTML = '<div class="msg ok">Backup safaltapoorvak save ho gaya! File: ' + r.fileName + '</div>';
+      else out.innerHTML = '<div class="msg err">' + (r.error || 'Backup failed') + '</div>';
     }
 
     document.getElementById('loadPendingBtn').addEventListener('click', () => loadAdmissions('Pending'));
     document.getElementById('loadAllAdmBtn').addEventListener('click', () => loadAdmissions(''));
     document.getElementById('loadStudentsBtn').addEventListener('click', loadStudents);
+    document.getElementById('manageNoticesBtn').addEventListener('click', loadAdminNotices);
+    document.getElementById('backupDriveBtn').addEventListener('click', runDriveBackup);
 
     if (token) {
       syncAdminUI({ name: 'Admin', role: 'Owner' });
@@ -1271,3 +1510,4 @@
   </script>
 </body>
 </html>
+
