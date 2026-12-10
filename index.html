@@ -1921,5 +1921,76 @@
       loadAdmissions('Pending');
     }
   </script>
+    <script>
+(function () {
+  // 1. Auto-trigger Status Check when opened from Email link (?tab=status&app=...)
+  const qp = new URLSearchParams(window.location.search);
+  const appParam = qp.get('app');
+  if (appParam) {
+    setTimeout(function () {
+      const checkBtn = document.querySelector('#status button, button[onclick*="checkStatus"], button[onclick*="Status"]');
+      if (checkBtn) checkBtn.click();
+    }, 600);
+  }
+
+  // 2. Extend Timeout to 45s on slow Google Apps Script cold start
+  const origFetch = window.fetch;
+  window.fetch = function (resource, init) {
+    const url = typeof resource === 'string' ? resource : (resource && resource.url) || '';
+    if (url.indexOf('script.google.com') !== -1) {
+      const opts = Object.assign({}, init || {});
+      const controller = new AbortController();
+      const timer = setTimeout(function () { controller.abort(); }, 45000);
+      opts.signal = controller.signal;
+      return origFetch(resource, opts).finally(function () { clearTimeout(timer); });
+    }
+    return origFetch(resource, init);
+  };
+
+  // 3. Inject Official Digital Signature on Website Digital ID Card
+  const sigStyle = document.createElement('style');
+  sigStyle.textContent = `
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+    .eza-digital-sig {
+      font-family: 'Great Vibes', cursive, Georgia, serif;
+      font-size: 22px;
+      color: #0a2463;
+      line-height: 1;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+  `;
+  document.head.appendChild(sigStyle);
+
+  function applyCardSignature() {
+    const cards = document.querySelectorAll('#idCardBox, .id-card, [id*="Card"], [class*="card"]');
+    cards.forEach(function (card) {
+      if (!card.innerText || card.innerText.indexOf('ER ZAFAR ALI ACADEMY') === -1) return;
+      if (card.querySelector('.eza-digital-sig')) return;
+      const allEls = card.querySelectorAll('div, span, p');
+      for (let i = 0; i < allEls.length; i++) {
+        const txt = (allEls[i].textContent || '').trim();
+        if (txt === 'Principal / Director' || txt === 'Authorized Signatory' || txt === 'ER ZAFAR ALI') {
+          const parent = allEls[i].parentElement;
+          if (parent && !parent.querySelector('.eza-digital-sig')) {
+            const sigEl = document.createElement('div');
+            sigEl.className = 'eza-digital-sig';
+            sigEl.textContent = 'Er. Zafar Ali';
+            parent.insertBefore(sigEl, parent.firstChild);
+            break;
+          }
+        }
+      }
+    });
+  }
+
+  const obs = new MutationObserver(applyCardSignature);
+  obs.observe(document.body, { childList: true, subtree: true });
+  setTimeout(applyCardSignature, 800);
+})();
+    </script>
+    
 </body>
 </html>
