@@ -1174,6 +1174,12 @@
         ctx.fillText('Helpline: 6206736230  |  mr.zafarali.kas@gmail.com', 30, 445);
 
         ctx.textAlign = 'center';
+                ctx.save();
+        ctx.font = 'italic bold 26px "Brush Script MT", "Segoe Script", Georgia, cursive';
+        ctx.fillStyle = '#0a2463';
+        ctx.fillText('Er. Zafar Ali', 675, 438);
+        ctx.restore();
+        
         ctx.strokeStyle = '#061b49';
         ctx.beginPath();
         ctx.moveTo(575, 444);
