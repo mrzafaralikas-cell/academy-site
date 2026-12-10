@@ -19,6 +19,7 @@
       --card: #ffffff;
     }
     * { box-sizing: border-box; }
+    .hide { display: none !important; }
     html, body {
       margin: 0;
       padding: 0;
@@ -32,85 +33,145 @@
       flex-direction: column;
     }
     header {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+      background: linear-gradient(135deg, #041338 0%, #092566 55%, #0d3282 100%);
       color: #ffffff;
       position: relative;
       overflow: hidden;
       width: 100%;
     }
-    .hero { max-width: 920px; margin: 0 auto; padding: 18px 16px 16px; position: relative; z-index: 2; }
-    .hero-top { display: flex; align-items: center; gap: 16px; }
+    .hero-banner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      min-height: 158px;
+      padding: 12px 0 12px 18px;
+    }
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 0;
+      z-index: 2;
+      padding-right: 12px;
+    }
     .crest-wrap {
-      width: 82px;
-      height: 82px;
-      flex: 0 0 82px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #0d2f7a 0%, #051538 100%);
-      border: 3px solid var(--gold);
-      box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.4);
+      width: 112px;
+      height: 112px;
+      flex: 0 0 112px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
     }
-    .crest { width: 100%; height: 100%; display: block; }
-    .hero-text { min-width: 0; flex: 1; }
+    .crest { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)); }
+    .hero-text { min-width: 0; flex: 1; text-align: center; }
     .hero-text h1 {
       margin: 0;
-      font-size: clamp(20px, 4.6vw, 32px);
+      font-size: clamp(20px, 3.6vw, 38px);
       font-weight: 900;
-      letter-spacing: 0.6px;
-      line-height: 1.15;
+      letter-spacing: 0.8px;
+      line-height: 1.12;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
     .hero-text h1 span { color: var(--gold); }
-    .hero-text p { margin: 6px 0 0; font-size: clamp(12.5px, 2.8vw, 15px); color: #e8f0fe; font-weight: 600; }
-    .motto-row { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
-    .motto-line { height: 1.5px; width: 34px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .hero-text p {
+      margin: 5px 0 0;
+      font-size: clamp(12px, 1.9vw, 17px);
+      color: #f1f5f9;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .motto-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 9px;
+    }
+    .motto-line { height: 1.5px; width: 32px; background: linear-gradient(90deg, transparent, var(--gold)); }
     .motto-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
     .motto-pill {
-      background: linear-gradient(180deg, #ffd54f 0%, #f4b400 100%);
-      color: var(--navy-dark);
-      font-size: 12px;
+      background: linear-gradient(180deg, #ffe066 0%, #f4b400 100%);
+      color: #061b49;
+      font-size: clamp(12px, 1.8vw, 16px);
       font-weight: 800;
-      padding: 4px 16px;
+      padding: 5px 24px;
       border-radius: 999px;
-      letter-spacing: 0.4px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
     }
-    .contact-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .contact-bar a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(244, 180, 0, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .hero-building {
+      position: relative;
+      width: 280px;
+      height: 158px;
+      flex: 0 0 280px;
+      align-self: stretch;
+      margin: -12px 0;
+      overflow: hidden;
+      border-left: 4px solid var(--gold);
+      border-top-left-radius: 140px 160px;
+      border-bottom-left-radius: 24px 60px;
+      box-shadow: -6px 0 18px rgba(0, 0, 0, 0.35);
+      background: #0d3282;
     }
-    @media (max-width: 480px) {
-      .hero-top { gap: 12px; }
-      .crest-wrap { width: 68px; height: 68px; flex: 0 0 68px; }
+    .hero-building img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    @media (max-width: 760px) {
+      .hero-banner { min-height: 126px; padding: 10px 0 10px 10px; }
+      .hero-left { gap: 10px; padding-right: 6px; }
+      .crest-wrap { width: 76px; height: 76px; flex: 0 0 76px; }
+      .hero-building {
+        width: 145px;
+        height: auto;
+        flex: 0 0 145px;
+        margin: -10px 0;
+        border-left-width: 3px;
+        border-top-left-radius: 85px 120px;
+      }
+      .motto-line { width: 16px; }
+      .motto-pill { padding: 4px 14px; }
+    }
+    @media (max-width: 460px) {
+      .hero-banner { min-height: 108px; padding: 8px 0 8px 8px; }
+      .hero-left { gap: 8px; padding-right: 4px; }
+      .crest-wrap { width: 60px; height: 60px; flex: 0 0 60px; }
+      .hero-text h1 { font-size: 16px; letter-spacing: 0.2px; }
+      .hero-text p { font-size: 10.5px; margin-top: 3px; }
+      .motto-row { margin-top: 6px; gap: 6px; }
+      .motto-line { width: 10px; }
+      .motto-pill { font-size: 10.5px; padding: 3px 10px; }
+      .hero-building {
+        width: 108px;
+        flex: 0 0 108px;
+        margin: -8px 0;
+        border-left-width: 2.5px;
+        border-top-left-radius: 65px 105px;
+      }
     }
     .nav-strip {
-      background: var(--navy-dark);
-      border-top: 2px solid var(--gold);
+      background: #051845;
+      border-top: 3px solid var(--gold);
       border-bottom: 3px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(3, 16, 46, 0.2);
+      box-shadow: 0 4px 12px rgba(3, 16, 46, 0.25);
       width: 100%;
     }
     .tabs {
-      max-width: 920px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 8px 12px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
     }
     .tabs button {
@@ -125,19 +186,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .tabs button svg { width: 17px; height: 17px; flex-shrink: 0; }
     .tabs button.active {
-      background: linear-gradient(180deg, #ffd54f 0%, #f4b400 100%);
-      color: var(--navy-dark);
-      box-shadow: 0 3px 10px rgba(244, 180, 0, 0.35);
+      background: linear-gradient(180deg, #ffe066 0%, #f4b400 100%);
+      color: #061b49;
+      box-shadow: 0 3px 10px rgba(244, 180, 0, 0.38);
     }
-    @media (max-width: 560px) {
-      .tabs { padding: 7px 8px; gap: 4px; }
-      .tabs button { font-size: 11.5px; padding: 9px 4px; gap: 4px; }
-      .tabs button svg { width: 14px; height: 14px; }
+    @media (max-width: 640px) {
+      .tabs { padding: 6px 6px; gap: 4px; }
+      .tabs button { font-size: 11px; padding: 8px 3px; gap: 3px; }
+      .tabs button svg { width: 13px; height: 13px; }
     }
     .wrap { max-width: 920px; width: 100%; margin: 18px auto; padding: 0 14px; flex: 1; }
     .card {
@@ -149,7 +211,6 @@
       margin-bottom: 18px;
     }
     .card.pad-top { padding-top: 20px; }
-    .hide { display: none !important; }
     .form-banner-wrap { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
     .banner-line { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
     .banner-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
@@ -225,7 +286,7 @@
       border-right-color: var(--gold);
     }
     @keyframes ezaSpin { to { transform: rotate(360deg); } }
-    .btn-submit {
+        .btn-submit {
       margin-top: 16px;
       width: 100%;
       padding: 13px 18px;
@@ -304,27 +365,41 @@
 </head>
 <body>
 
-  <!-- ===== HEADER WITH GOLDEN CIRCULAR ACADEMIC CREST LOGO ===== -->
+  <!-- ===== HEADER (REFERENCE SCREENSHOT DESIGN WITH BUILDING PHOTO) ===== -->
   <header>
-    <div class="hero">
-      <div class="hero-top">
+    <div class="hero-banner">
+      <div class="hero-left">
         <div class="crest-wrap">
-          <svg class="crest" viewBox="0 0 100 100" aria-label="ER ZAFAR ALI ACADEMY Crest Logo">
-            <circle cx="50" cy="50" r="46" fill="#061b49" stroke="#f4b400" stroke-width="2.5" />
-            <circle cx="50" cy="50" r="41" fill="none" stroke="#ffd54f" stroke-width="1" stroke-dasharray="3 2" />
-            <path d="M23 74 C12 60, 12 38, 24 23" stroke="#f4b400" stroke-width="3.2" stroke-linecap="round" fill="none" />
-            <path d="M77 74 C88 60, 88 38, 76 23" stroke="#f4b400" stroke-width="3.2" stroke-linecap="round" fill="none" />
-            <path d="M29 22 H71 V52 C71 69, 50 82, 50 82 C50 82, 29 69, 29 52 Z" fill="#0a2463" stroke="#f4b400" stroke-width="2.5" />
-            <path d="M35 32 Q42.5 29 50 33 Q57.5 29 65 32 V44 Q57.5 41 50 45 Q42.5 41 35 44 Z" fill="#ffffff" />
-            <line x1="50" y1="33" x2="50" y2="45" stroke="#061b49" stroke-width="1.6" />
-            <text x="50" y="64" text-anchor="middle" fill="#ffd54f" font-family="Georgia,serif" font-weight="900" font-size="16" letter-spacing="1.2">EZA</text>
-            <path d="M31 86 Q50 93 69 86" stroke="#f4b400" stroke-width="3" stroke-linecap="round" fill="none" />
+          <svg class="crest" viewBox="0 0 120 120" aria-label="ER ZAFAR ALI ACADEMY Crest Logo">
+            <polygon points="60,4 62.2,9.5 68,9.8 63.5,13.5 65,19 60,15.8 55,19 56.5,13.5 52,9.8 57.8,9.5" fill="#ffd54f" />
+            <polygon points="43,10 44.6,14 49,14.2 45.6,16.8 46.7,21 43,18.6 39.3,21 40.4,16.8 37,14.2 41.4,14" fill="#f4b400" />
+            <polygon points="77,10 78.6,14 83,14.2 79.6,16.8 80.7,21 77,18.6 73.3,21 74.4,16.8 71,14.2 75.4,14" fill="#f4b400" />
+            <path d="M32 95 C14 78, 12 46, 28 24" stroke="#f4b400" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M88 95 C106 78, 108 46, 92 24" stroke="#f4b400" stroke-width="3" stroke-linecap="round" fill="none" />
+            <g fill="#ffd54f">
+              <ellipse cx="22" cy="34" rx="3.2" ry="6.5" transform="rotate(-35 22 34)" />
+              <ellipse cx="17" cy="48" rx="3.2" ry="6.8" transform="rotate(-20 17 48)" />
+              <ellipse cx="16" cy="63" rx="3.2" ry="6.8" transform="rotate(-5 16 63)" />
+              <ellipse cx="20" cy="78" rx="3.2" ry="6.5" transform="rotate(15 20 78)" />
+              <ellipse cx="28" cy="90" rx="3.2" ry="6" transform="rotate(35 28 90)" />
+              <ellipse cx="98" cy="34" rx="3.2" ry="6.5" transform="rotate(35 98 34)" />
+              <ellipse cx="103" cy="48" rx="3.2" ry="6.8" transform="rotate(20 103 48)" />
+              <ellipse cx="104" cy="63" rx="3.2" ry="6.8" transform="rotate(5 104 63)" />
+              <ellipse cx="100" cy="78" rx="3.2" ry="6.5" transform="rotate(-15 100 78)" />
+              <ellipse cx="92" cy="90" rx="3.2" ry="6" transform="rotate(-35 92 90)" />
+            </g>
+            <path d="M34 25 H86 V62 C86 84, 60 100, 60 100 C60 100, 34 84, 34 62 Z" fill="#061b49" stroke="#f4b400" stroke-width="3.2" />
+            <path d="M39 30 H81 V60 C81 79, 60 93, 60 93 C60 93, 39 79, 39 60 Z" fill="none" stroke="#ffd54f" stroke-width="1.3" />
+            <path d="M44 40 Q52 37 60 41 Q68 37 76 40 V54 Q68 51 60 55 Q52 51 44 54 Z" fill="#ffffff" />
+            <line x1="60" y1="41" x2="60" y2="55" stroke="#061b49" stroke-width="1.8" />
+            <text x="60" y="77" text-anchor="middle" fill="#ffd54f" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="19" letter-spacing="1.2">EZA</text>
+            <path d="M36 105 Q60 113 84 105" stroke="#f4b400" stroke-width="3.2" stroke-linecap="round" fill="none" />
           </svg>
         </div>
 
         <div class="hero-text">
           <h1 id="academyTitle">ER ZAFAR ALI <span>ACADEMY</span></h1>
-          <p id="academySub">Session 2026-27 &middot; Nursery to Class 12 &nbsp;|&nbsp; Free Education for All</p>
+          <p id="academySub">Nursery &ndash; Class 12, Bihar &nbsp;|&nbsp; Free Education for All</p>
           <div class="motto-row">
             <span class="motto-line"></span>
             <span class="motto-pill">Learn &bull; Grow &bull; Achieve</span>
@@ -333,15 +408,8 @@
         </div>
       </div>
 
-      <div class="contact-bar">
-        <a id="helplineLink" href="tel:+916206736230">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-          Helpline: 6206736230
-        </a>
-        <a id="emailLink" href="mailto:mr.zafarali.kas@gmail.com">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          Email: mr.zafarali.kas@gmail.com
-        </a>
+      <div class="hero-building">
+        <img src="https://drive.google.com/thumbnail?id=1Xpifx6eWVNFU8lyqKVcYUkoemI0EZc0B&sz=w1000" alt="ER ZAFAR ALI ACADEMY Building" loading="eager" />
       </div>
     </div>
   </header>
@@ -359,7 +427,11 @@
       </button>
       <button data-tab="notices">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-        Notices
+        Notice
+      </button>
+      <button type="button" onclick="document.querySelector('footer').scrollIntoView({behavior:'smooth'})">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+        Contact Us
       </button>
       <button data-tab="admin">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
@@ -367,6 +439,7 @@
       </button>
     </nav>
   </div>
+  
 
   <!-- ===== MAIN CONTENT ===== -->
   <main class="wrap">
